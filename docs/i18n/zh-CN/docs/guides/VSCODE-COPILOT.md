@@ -4,37 +4,37 @@
 
 ---
 
-**OmniCopilot** 会将 OmniRoute 提供的每个模型都添加到 _原生_ GitHub Copilot Chat
-模型选择器中。无需第二个侧边栏，也无需单独的聊天 UI——Copilot 的代理模式、工具调用、
-MCP 服务器和自定义指令均可继续正常工作，只是改为在你选择的模型上运行。
+**OmniCopilot**将您的OmniRoute聊天模型和组合添加到本机Copilot聊天模型选择器中。使用编辑器现有的聊天和代理工作流程，并在所选模型支持时使用工具调用和视觉。
 
-|                      |                                                                                                                                                 |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **安装（VS Code）**  | [Marketplace → `diegosouzapw.omnicopilot`](https://marketplace.visualstudio.com/items?itemName=diegosouzapw.omnicopilot)                        |
-| **安装（衍生版本）** | [Open VSX](https://open-vsx.org/extension/diegosouzapw/omnicopilot) — Cursor、Windsurf、VSCodium、Theia、code-server、Gitpod、Antigravity、Kiro |
-| **源代码/问题反馈**  | [github.com/diegosouzapw/OmniCopilot](https://github.com/diegosouzapw/OmniCopilot) (MIT)                                                        |
-| **要求**             | VS Code 1.104+                                                                                                                                  |
+|                     |                                                                                                                  |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **安装（VS代码）**  | [市场→ `diegosouzapw.omnicopilot`](https://marketplace.visualstudio.com/items?itemName=diegosouzapw.omnicopilot) |
+| **安装（打开VSX）** | [开放VSX](https://open-vsx.org/extension/diegosouzapw/omnicopilot) —需要兼容的语言模型提供者和聊天APIs           |
+| **来源/问题**       | [github.com/cheaper-inference/OmniCopilot](https://github.com/cheaper-inference/OmniCopilot) (MIT)               |
+| **需要**            | VS代码 1.104 + （1.122 +无需GitHub登录或Copilot计划即可使用）                                                    |
+| **当前版本**        | 两家商店均发布OmniCopilot v1.5.1（2026-11-24 发布）                                                              |
 
-> **无需 Copilot 订阅。** 从 VS Code 1.122 开始，语言模型提供程序无需登录 GitHub
-> 或订阅任何 Copilot 套餐即可运行。内联补全和基于嵌入的功能不属于提供程序 API 的范围，
-> 因此仍然需要 Copilot。
+将快照存储在**2026-11-25 (01:43 UTC)** ，当前版本：** 52,081 市场安装**和**20,989 次 Open VSX下载**。这些是不同的商店指标，而不是合并的用户数量。来源： [Marketplace](https://marketplace.visualstudio.com/items?itemName=diegosouzapw.omnicopilot)和[Open VSX API](https://open-vsx.org/api/diegosouzapw/omnicopilot/latest) 。
+
+Open VSX可用性本身并不与使用该注册表的每个编辑器建立兼容性。检查编辑器的聊天和语言模型API支持。
+
+> **VS代码 1.122 +中的BYOK聊天不需要Copilot订阅。**配置提供者后， Microsoft支持聊天、工具和MCP无需GitHub登录。在VS Code 1.104–1.121 上，扩展仍然有效，但VS Code 需要已登录的Copilot计划。内联建议和基于嵌入的功能位于提供者API之外，但仍然需要Copilot； Copilot Business/Enterprise管理员可以通过策略禁用第三方模型提供者；分叉仅在实现了 chat-provider API时才显示模型。上游提供者的使用仍然会产生费用。请参阅[VS Code 1.122 发行说明](https://code.visualstudio.com/updates/v1_122#_use-byok-without-a-github-sign-in)和[语言模型指南](https://code.visualstudio.com/docs/agent-customization/language-models)。
 
 ---
 
 ## 设置
 
-1. **运行 OmniRoute** — `npm install -g omniroute && omniroute`（控制面板位于 `http://localhost:20128`）。
-2. **安装扩展** — 在扩展视图中搜索“OmniRoute”。
-3. **选择模型** — Copilot Chat → 模型选择器 → **管理模型…** → **OmniRoute**，然后勾选
-   所需模型。
+1. **运行OmniRoute** — `npm install -g omniroute && omniroute` （ `http://localhost:20128`上的仪表板）。
+2. **安装扩展**—在扩展视图中搜索“OmniRoute”。
+3. **连接**—保留默认的`http://localhost:20128`或通过设置您的服务器URL和API密钥**OmniRoute：管理连接**。
+4. **选择型号**— Copilot聊天→模型选择器→**管理模型...** →**OmniRoute** ，然后勾选您想要的内容。
 
-当 OmniRoute 在默认端口上运行时，无需进行任何配置。对于远程实例，请打开
-**活动栏中的 OmniRoute 图标**（或运行 `OmniRoute: Manage Connection`），然后设置：
+对于连接设置，请打开**活动栏中的OmniRoute图标**（或运行`OmniRoute: Manage Connection`）并设置：
 
-- **服务器 URL** — 服务器根地址，例如 `http://192.168.0.15:20128`。扩展会自动附加
-  `/v1` 后缀；请勿自行添加。
-- **API 密钥** — 仅当服务器设置了 `REQUIRE_API_KEY` 时才需要。通过 VS Code SecretStorage
-  存储在操作系统密钥链中，绝不会存入 `settings.json`。
+- **服务器URL** —服务器根目录，例如`http://omniroute.example.com:20128`。 `/v1`后缀由扩展名附加；不包括它。
+- **API键**— required when the server's inference authentication policy requires one. Stored through VS Code SecretStorage, never in `settings.json`;可以使用工作区特定的键。 Use a key authorized for the models you want to expose.
+
+该扩展还提供连接指示器、模型刷新、模型上下文和定价元数据（包括组合）、流式推理**思考努力**VS代码 1.120 +上的菜单、状态栏每日限额指示器和使用面板 (OmniRoute 3.8.50 +)、 CLI配置和可选的仪表板选项卡。所选模型和服务器策略决定了您可以使用的功能。
 
 ---
 
@@ -107,22 +107,25 @@ npm start
 
 ---
 
-## 在 VS Code 内配置其他工具
+## 从VS代码中配置其他工具
 
-**`OmniRoute: Configure Coding CLI`** 会调用 `omniroute` CLI，为 Codex CLI、Claude Code、Cline、Continue、Cursor、Aider、OpenCode、Goose、Crush、Qwen Code、Kilo 和 Roo 写入可直接使用的配置文件——这些配置与 [`CLI-INTEGRATIONS.md`](CLI-INTEGRATIONS.md) 中所述的配置相同。API 密钥通过 `OMNIROUTE_API_KEY` 环境变量传递给 CLI，绝不会出现在命令行中。
+**`OmniRoute: Configure Coding CLI`**驱动`omniroute` CLI为 16 种工具编写即用型配置文件： Codex CLI、 Claude Code、 Cline、Continue、 Cursor、Aider、 OpenCode、Goose、Crush、 Qwen Code、Kilo、Roo、 Gemini CLI、 Zed、 WhyCodes和 5dive。扩展调用集成终端中的`setup-*`命令；安装包含所选命令的OmniRoute CLI版本。请参阅[CLI集成指南](CLI-INTEGRATIONS.md)，了解每个配方使用的文件和标记以及[扩展的工具注册表](https://github.com/cheaper-inference/OmniCopilot/blob/main/src/cliBridge.ts)。
+
+API密钥通过`OMNIROUTE_API_KEY`传递给CLI ，而不是在命令行上。设置配方可以将凭据保留在目标工具的配置中。当与工具的用户级配置共享工作区特定密钥时，扩展程序会首先要求确认。
 
 ---
 
 ## 故障排除
 
-| 症状                                             | 原因 / 解决方法                                                                                                                                                                                               |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 选择器中没有 OmniRoute 模型                      | 无法连接服务器。状态栏圆点会变为灰色；请运行 `OmniRoute: Check Connection`。模型发现功能按设计不会显示提示，并且在连接失败时不会提供任何模型。                                                                |
-| 每个模型都出现两次                               | 你使用的 OmniCopilot 版本低于 1.0.1——请更新。扩展现在会请求 `?prefix=alias`。                                                                                                                                 |
-| 之前列出的图像/音频模型消失了                    | 从 1.0.1 起有意如此——这些模型本来就无法响应聊天请求。                                                                                                                                                         |
-| Activity Bar 中缺少面板                          | VS Code 会将额外的视图容器移至 Activity Bar 底部的 **“…”** 溢出菜单中，而通过右键菜单隐藏的容器会一直保持隐藏状态。右键单击 Activity Bar → 勾选 **OmniRoute**，或通过 `OmniRoute: Manage Connection` 打开它。 |
-| 尽管使用了 `editor` 模式，仪表板仍在浏览器中打开 | 服务器在**构建**时未设置 `DASHBOARD_ALLOW_EMBED=vscode`（见上文）——在启动预构建安装时设置该变量不会产生任何效果。该回退行为是有意设计的。                                                                     |
-| 更改提供者后模型列表仍未更新                     | 运行 `OmniRoute: Refresh Models`，或单击面板中的 ↻ 链接。                                                                                                                                                     |
+| 症状                                           | 原因/修复                                                                                                                                                                          |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 选择器中没有OmniRoute模型                      | 服务器无法访问。状态栏点变灰；运行`OmniRoute: Check Connection`。 Discovery 在设计上是沉默的，除了提示之外不贡献任何模型。                                                         |
+| 每个模型出现两次                               | 您使用的OmniCopilot早于 1.0.1 —更新。该扩展现在请求`?prefix=alias`。                                                                                                               |
+| 曾经列出过一个image/audio模型，现在已经消失了  | 从 1.0.1 —开始，它永远无法应答聊天请求。                                                                                                                                           |
+| 活动栏中缺少面板                               | VS代码将额外的视图容器移动到**“……”**溢出在活动栏的底部，并且通过右键单击隐藏的容器保持隐藏状态。右键活动栏→打勾**OmniRoute** ，或使用`OmniRoute: Manage Connection`打开它。        |
+| 尽管处于`editor`模式，仪表板仍会在浏览器中打开 | 服务器没有**建成**使用`DASHBOARD_ALLOW_EMBED=vscode` （见上文） —在预构建安装启动时设置它不会执行任何操作。后备是故意的。                                                          |
+| 更换供应商后型号列表已过时                     | `OmniRoute: Refresh Models`或面板中的↻链接。                                                                                                                                       |
+| 面板显示_在线（模型被阻止）_，选择器为空       | 服务器拒绝密钥。保存正确的密钥**保存并测试**。如果密钥固定在服务器上（启用或授予对模型的访问权限），则扩展程序本身不会注意到：运行`OmniRoute: Refresh Models`或打开OmniRoute面板。 |
 
 ---
 

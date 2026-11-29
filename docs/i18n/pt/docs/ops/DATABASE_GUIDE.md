@@ -209,7 +209,7 @@ Regras para o formato do timestamp (aplicado por `npm run check:migration-number
 
 **O carimbo de data/hora é a ordem de criação, não a ordem de fusão.** Se a sua migração depender de uma tabela ou coluna criada por uma migração com um** mais recente** timestamp (por exemplo, um de outro PR que foi fundido primeiro), uma nova base de dados executaria a sua primeira e falharia. Enquanto o seu PR ainda estiver aberto, gere novamente o nome do ficheiro com `npm run db:new-migration` para obter um carimbo de data/hora mais recente ou torne-o independente. `npm run test:migrations:fresh` aplica todas as migrações a uma base de dados vazia e captura isso.
 
-### Uma migração fundida nunca é eliminada ou renomeada
+### Uma migração combinada nunca é eliminada ou renomeada
 
 Uma vez que um ficheiro de migração está numa ramificação de lançamento ou `main`, já foi executado em bases de dados homólogas e de programador, em instalações VPS e na sincronização empresarial. A partir daí:
 
@@ -251,7 +251,7 @@ Para executar a mesma comparação localmente, passe a base explicitamente, por 
 Um pull request aberto antes do switch pode ainda conter um ficheiro sequencial como `242_add_widgets.sql`. Os números antigos acima de `241` são rejeitados, por isso converta-os antes de fundir:
 
 1. **Renomeie o ficheiro com o gerador, mantendo a descrição.** Execute `npm run db:new-migration -- <same description>` para obter o novo nome, mova o SQL para o mesmo e apague o ficheiro `NNN_` antigo. A descrição deve permanecer idêntica: a entrada de compatibilidade abaixo corresponde a esta.
-2. **Adicione uma entrada de compatibilidade se uma base de dados persistente executasse o número antigo.** Se alguma base de dados mantida (homólogo, VPS, instalação do próprio contribuidor) tiver executado uma compilação do PR com o ficheiro `NNN_`, adicione `{ fromVersion: "<NNN>", fromName: "<description>", toVersion: "<YYYYMMDDHHMMSS>", toName: "<description>" }` a `RENAMED_MIGRATION_COMPATIBILITY` em `src/lib/db/migrationRunner/constants.ts`. Isso é** necessário para `237` para `241`** : estes slots contêm agora os canónicos `237_usage_history_calculated_cost.sql`, `238_codex_connection_fences.sql`, `239_call_logs_pending_detail_index.sql`, `240_provider_node_custom_json_config.sql` e `241_seen_models.sql`, e sem a entrada tal base de dados salta a migração canónica para sempre e executa novamente a convertida. Também funciona para um slot que permanece vazio, como `242`, quando o destino é um carimbo de data/hora. Em caso de dúvida, adicione a entrada. Onde a adiciona na matriz não importa: quando o slot de destino de uma entrada ainda contém uma linha da qual outra entrada se afasta (por exemplo `237` mantendo uma linha PR enquanto uma linha `usage_history_calculated_cost` mais antiga espera para ser movida para `237`), o executor permite que essa entrada aguarde até que o slot esteja livre. Apenas um conflito real, como um slot mantido por uma linha sem movimentação de entrada ou duas entradas que trocam de slot, interrompe a inicialização com `Cannot reconcile ...`.
+2. **Adicione uma entrada de compatibilidade se uma base de dados persistente executasse o número antigo.** Se alguma base de dados mantida (homólogo, VPS, instalação do próprio contribuidor) tiver executado uma compilação do PR com o ficheiro `NNN_`, adicione `{ fromVersion: "<NNN>", fromName: "<description>", toVersion: "<YYYYMMDDHHMMSS>", toName: "<description>" }` a `RENAMED_MIGRATION_COMPATIBILITY` em `src/lib/db/migrationRunner/constants.ts`. Isso é** necessário para `237` para `241`** : estes slots contêm agora os canónicos `237_usage_history_calculated_cost.sql`, `238_codex_connection_fences.sql`, `239_call_logs_pending_detail_index.sql`, `240_provider_node_custom_json_config.sql` e `241_seen_models.sql`, e sem a entrada tal base de dados salta a migração canónica para sempre e executa novamente a convertida. Também funciona para um slot que permanece vazio, como `242`, quando o destino é um carimbo de data/hora. Em caso de dúvida, adicione a entrada. Onde a adiciona na matriz não importa: quando o slot de destino de uma entrada ainda contém uma linha da qual outra entrada se afasta (por exemplo `237` mantendo uma linha PR enquanto uma linha `usage_history_calculated_cost` mais antiga espera para ser movida para `237`), o executor deixa essa entrada esperar até que o slot esteja livre. Apenas um conflito real, como um slot mantido por uma linha sem movimentação de entrada ou duas entradas que trocam de slot, interrompe a inicialização com `Cannot reconcile ...`.
 3. **Mantenha o SQL idempotente** (`CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, `INSERT OR IGNORE`), pois a migração convertida pode encontrar uma base de dados onde o seu esquema já existe.
 4. **Mover casos especiais com chave de versão.** Se o PR tiver adicionado um caso para o seu número antigo em `isSchemaAlreadyApplied()` (`src/lib/db/migrationRunner.ts`) ou em `OPTIONAL_FTS5_MIGRATION_VERSIONS` (`src/lib/db/migrationRunner/constants.ts`), altere a chave para o novo carimbo de data/hora.
 
@@ -288,7 +288,7 @@ export async function runMigrations(db: SqliteDatabase, migrationsDir: string) {
 
 ### Idempotência
 
-As migrações devem ser** idempotente** — executá-los duas vezes deve ser autónomo:
+Migrations must be** idempotent** — executá-los duas vezes deve ser autónomo:
 
 ```sql
 -- 004_proxy_registry.sql
@@ -305,10 +305,10 @@ Utilize as cláusulas `IF NOT EXISTS`, `IF EXISTS` e `OR IGNORE` / `OR REPLACE` 
 ### Adicionando uma nova migração
 
 1. **Crie o ficheiro com o gerador** : `npm run db:new-migration -- <description>` (por exemplo `npm run db:new-migration -- add combo priority`). Escreve `src/lib/db/migrations/<YYYYMMDDHHMMSS>_<description>.sql` com a hora UTC atual e um cabeçalho de comentário, avança um segundo se esse carimbo de data e hora for obtido e nunca sobrescreve um ficheiro. Não escolha um número manualmente.
-2. **Use DDL seguro** : `CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN`
+2. **Use safe DDL**: `CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN`
 3. **Preencha os dados com cuidado** : utilizar `UPDATE ... WHERE ...` para lidar com linhas existentes
-4. **Verifique a ordem e a nomenclatura** : `npm run test:migrations:fresh` (todas as migrações numa base de dados vazia) e `npm run check:migration-numbering`
-5. **Teste numa cópia** : nunca execute migrações não testadas em produção
+4. **Verifique a ordem e a nomenclatura** : `npm run test:migrations:fresh` (todas as migrações numa base de dados vazia) e `npm run check:migration-numbering`. O gancho de pré-confirmação husky executa `check:migration-numbering` por si só quando o commit prepara um ficheiro em `src/lib/db/migrations/`, pelo que um nome escolhido a dedo ou mal formado (por exemplo `242_x.sql`) falha o commit localmente com a mesma mensagem CI impressa. O gancho verifica nomes, duplicados e apenas as séries `001`–`241` congeladas; a comparação com a base PR (migrações removidas, renomeadas ou fora de ordem) ainda é executada em CI
+5. **Test on a copy** : nunca execute migrações não testadas em produção
 6. **Uma tabela criada a partir de código também necessita de migração** : se um módulo também cria a tabela de forma preguiçosa (`CREATE TABLE IF NOT EXISTS`, mantida como um caminho de auto-correcção), uma migração deve criá-la com o mesmo DDL. Caso contrário, uma instalação limpa e uma instalação atualizada resultarão em esquemas diferentes, dependendo se o caminho do código foi executado. `tests/unit/db/lazy-table-migration-guard.test.ts` verifica `src/` e `open-sse/` e falha um `CREATE` preguiçoso sem migração (#20557). Exemplo: `src/lib/db/migrations/20261118120853_compression_run_telemetry.sql`.
 
 Exemplo:
@@ -320,7 +320,7 @@ UPDATE combos SET priority = 100 WHERE priority IS NULL;
 CREATE INDEX IF NOT EXISTS idx_combos_priority ON combos(priority);
 ```
 
-> **Alterações incompatíveis com versões anteriores** ex., eliminar colunas) são complicados. OmniRoute NOT suporta o downgrade — depois de uma migração ser aplicada, a mudança de esquema é permanente. Planeie adequadamente.
+> **Alterações incompatíveis com versões anteriores** ex., eliminar colunas) são complicados. OmniRoute NOT suporta o downgrade — depois de uma migração ser aplicada, a mudança de esquema é permanente. Planeje adequadamente.
 
 ---
 

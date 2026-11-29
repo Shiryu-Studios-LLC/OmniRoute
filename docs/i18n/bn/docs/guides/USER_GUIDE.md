@@ -236,33 +236,41 @@ Models: kr/claude-sonnet-4.5, kr/claude-haiku-4.5
 
 ---
 
-## 🎨 কম্বো
+## 🎨 কম্বোস
 
-প্রতিটি কার্ডের হ্যান্ডেল টেনে আপনি সরাসরি **ড্যাশবোর্ড → কম্বো**-তে কম্বো কার্ডগুলোর ক্রম পরিবর্তন করতে পারেন। ক্রমটি SQLite-এ সংরক্ষিত হয় এবং পুনরায় লোড করলে পুনরুদ্ধার করা হয়।
+আপনি সরাসরি কম্বো কার্ডগুলি পুনরায় অর্ডার করতে পারেন৷** ড্যাশবোর্ড → কম্বোস** প্রতিটি কার্ডে হ্যান্ডেল টেনে নিয়ে। অর্ডারটি SQLite এ সংরক্ষণ করা হয় এবং পুনরায় লোড করার সময় পুনরুদ্ধার করা হয়।
 
-### উদাহরণ ১: সাবস্ক্রিপশনের সর্বোচ্চ ব্যবহার → সাশ্রয়ী ব্যাকআপ
+### একটি প্রদানকারী, মডেল, বা অ্যাকাউন্ট খুঁজুন
 
-```
-ড্যাশবোর্ড → কম্বো → নতুন তৈরি করুন
+কম্বো তৈরি করুন বা সম্পাদনা করুন, ধাপে ধাপে প্রদানকারী, মডেল, অ্যাকাউন্ট এবং কম্বো-রেফারেন্স বাছাইকারীদের একটি স্থানীয় অনুসন্ধান ক্ষেত্র অন্তর্ভুক্ত। একটি প্রদর্শিত নাম, শনাক্তকারী, প্রদানকারী উপনাম, বা মডেল উত্স দ্বারা অনুসন্ধান করুন, তারপর একটি ফলাফলে ক্লিক করুন বা তীর কীগুলি ব্যবহার করুন এবং এন্টার করুন৷ একাধিক সার্চ পদ সব মিলে যেতে হবে। অনুসন্ধান সাফ করা বা Escape চাপলে নির্বাচিত মান অপরিবর্তিত থাকে।
 
-নাম: premium-coding
-মডেল:
-  1. cc/claude-opus-4-7 (প্রাথমিক সাবস্ক্রিপশন)
-  2. glm/glm-4.7 (সাশ্রয়ী ব্যাকআপ, $0.6/1M)
-  3. minimax/MiniMax-M2.7 (সবচেয়ে সাশ্রয়ী ফলব্যাক, $0.3/1M)
+অনুসন্ধান করার সময় স্বয়ংক্রিয় অ্যাকাউন্ট পছন্দ দৃশ্যমান থাকে। এর ঐচ্ছিক অ্যাকাউন্ট সীমাবদ্ধতা তালিকায় একটি পৃথক ফিল্টার রয়েছে: দৃশ্যমান ফলাফলের বাইরে নির্বাচিত অ্যাকাউন্টগুলি নির্বাচিত থাকে এবং গণনায় সেগুলি অন্তর্ভুক্ত থাকে। ইমেল গোপনীয়তা চালু থাকা অবস্থায় লুকানো ইমেল খণ্ডগুলি অনুসন্ধানযোগ্য নয়৷ ধাপ যোগ করুন এবং স্বাভাবিক হিসাবে কম্বো সংরক্ষণ করুন; একটি ক্যোয়ারী টাইপ করা কিছু সংরক্ষণ বা পরীক্ষা করে না।
 
-CLI-তে ব্যবহার করুন: premium-coding
-```
+সংযোগ-পরীক্ষা মডেল, কাস্টম CLI ডিফল্ট এবং উপনাম মডেল এবং সংরক্ষিত-প্রক্সি পছন্দগুলির জন্য একই স্থানীয় অনুসন্ধান উপলব্ধ। বিদ্যমান সেভ, অ্যাপ্লাই এবং টেস্ট অ্যাকশন আলাদা থাকবে।
 
-### উদাহরণ ২: শুধুমাত্র বিনামূল্যের (শূন্য খরচ)
+### উদাহরণ 1: সর্বোচ্চ সাবস্ক্রিপশন → সস্তা ব্যাকআপ
 
 ```
-নাম: free-combo
-মডেল:
-  1. if/kimi-k2.7-code (বিনামূল্যের অ্যাক্সেস হিসেবে তালিকাভুক্ত; প্রদানকারীর সীমা প্রযোজ্য হতে পারে)
-  2. kr/qwen3-coder-next (Kiro-এর বিনামূল্যের ফলব্যাক)
+Dashboard → Combos → Create New
 
-খরচ: বর্তমানে $0 হিসেবে তালিকাভুক্ত; শর্তাবলি ও প্রাপ্যতা পরিবর্তিত হতে পারে
+Name: premium-coding
+Models:
+  1. cc/claude-opus-4-7 (Subscription primary)
+  2. glm/glm-4.7 (Cheap backup, $0.6/1M)
+  3. minimax/MiniMax-M2.7 (Cheapest fallback, $0.3/1M)
+
+Use in CLI: premium-coding
+```
+
+### উদাহরণ 2: শুধুমাত্র বিনামূল্যে (শূন্য খরচ)
+
+```
+Name: free-combo
+Models:
+  1. if/kimi-k2.7-code (listed free access; provider limits may apply)
+  2. kr/qwen3-coder-next (Kiro free fallback)
+
+Cost: currently listed as $0; terms and availability may change
 ```
 
 ---
@@ -422,7 +430,7 @@ omniroute autostart disable
 ### VPS স্থাপনা
 
 ```bash
-git clone https://github.com/diegosouzapw/OmniRoute.git
+git clone https://github.com/cheaper-inference/OmniRoute.git
 cd OmniRoute && npm install && npm run build
 
 export JWT_SECRET="your-secure-secret-change-this"
@@ -504,8 +512,8 @@ depends="openssl"
 short_desc="Universal AI gateway with smart routing for multiple LLM providers"
 maintainer="zenobit <zenobit@disroot.org>"
 license="MIT"
-homepage="https://github.com/diegosouzapw/OmniRoute"
-distfiles="https://github.com/diegosouzapw/OmniRoute/archive/refs/tags/v${version}.tar.gz"
+homepage="https://github.com/cheaper-inference/OmniRoute"
+distfiles="https://github.com/cheaper-inference/OmniRoute/archive/refs/tags/v${version}.tar.gz"
 checksum=009400afee90a9f32599d8fe734145cfd84098140b7287990183dde45ae2245b
 system_accounts="_omniroute"
 omniroute_homedir="/var/lib/omniroute"
@@ -589,28 +597,28 @@ post_install() {
 
 ### এনভায়রনমেন্ট ভেরিয়েবল
 
-| পরিবর্তনশীল                             | ডিফল্ট                    | বর্ণনা                                                                                                                                                     |
-| --------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `JWT_SECRET`                            | _(স্বয়ংক্রিয়ভাবে তৈরি)_ | JWT সাইনিং সিক্রেট — প্রথম রানে স্বয়ংক্রিয়ভাবে তৈরি হয় এবং `server.env` তে স্থির থাকে; যখন ডেটা ডিরেক্টরিটি ক্ষণস্থায়ী হয় তখন এটি স্পষ্টভাবে সেট করুন |
-| `INITIAL_PASSWORD`                      | _(আনসেট)_                 | প্রথম লগইন পাসওয়ার্ড। npm/source ইনস্টল `CHANGEME` দিয়ে শুরু হয়: এটি প্রতিস্থাপন করুন। আনসেট: অনবোর্ডিং উইজার্ড                                         |
-| `DATA_DIR`                              | `~/.omniroute`            | ডেটা ডিরেক্টরি (ডিবি, ব্যবহার, লগ)                                                                                                                         |
-| `PORT`                                  | ফ্রেমওয়ার্ক ডিফল্ট       | পরিষেবা পোর্ট (উদাহরণস্বরূপ `20128` )                                                                                                                      |
-| `HOSTNAME`                              | ফ্রেমওয়ার্ক ডিফল্ট       | হোস্ট বাঁধুন (Docker ডিফল্ট `0.0.0.0`)                                                                                                                     |
-| `NODE_ENV`                              | রানটাইম ডিফল্ট            | স্থাপনের জন্য `production` সেট করুন                                                                                                                        |
-| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20128`  | পাবলিক বেস URL ড্যাশবোর্ডে উপস্থিত হয়েছে এবং সার্ভারে উন্মুক্ত হয়েছে (লেগেসি `BASE_URL` প্রতিস্থাপন করে)                                                 |
-| `NEXT_PUBLIC_CLOUD_URL`                 | `https://omniroute.dev`   | ক্লাউড সিঙ্ক এন্ডপয়েন্ট বেস URL (লেগেসি `CLOUD_URL` প্রতিস্থাপন করে)                                                                                      |
-| `API_KEY_SECRET`                        | _(স্বয়ংক্রিয়ভাবে তৈরি)_ | জেনারেটেড API কীগুলির জন্য HMAC সিক্রেট — প্রথম রানে স্বয়ংক্রিয়ভাবে তৈরি হয় এবং `server.env` এ স্থির থাকে                                               |
-| `REQUIRE_API_KEY`                       | `false`                   | `/v1/*` এ Bearer API কী প্রয়োগ করুন                                                                                                                       |
-| `ALLOW_API_KEY_REVEAL`                  | `false`                   | প্রমাণীকৃত ড্যাশবোর্ড ব্যবহারকারীদের চাহিদা অনুযায়ী সম্পূর্ণ সঞ্চিত API কী মান প্রকাশ করার অনুমতি দিন                                                     |
-| `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES` | `70`                      | ক্যাশড প্রোভাইডার লিমিট ডেটার জন্য সার্ভার-সাইড রিফ্রেশ ক্যাডেন্স; UI রিফ্রেশ বোতাম এখনও ম্যানুয়াল সিঙ্ক ট্রিগার করে                                      |
-| `DISABLE_SQLITE_AUTO_BACKUP`            | `false`                   | writes/import/restore এর আগে স্বয়ংক্রিয় SQLite স্ন্যাপশট নিষ্ক্রিয় করুন; ম্যানুয়াল ব্যাকআপ এখনও কাজ করে                                                |
-| `APP_LOG_TO_FILE`                       | `true`                    | ডিস্কে অ্যাপ্লিকেশন এবং অডিট লগ আউটপুট সক্ষম করে৷                                                                                                          |
-| `AUTH_COOKIE_SECURE`                    | `false`                   | জোর করে `Secure` auth কুকি ( HTTPS রিভার্স প্রক্সির পিছনে)                                                                                                 |
-| `CLOUDFLARED_BIN`                       | আনসেট                     | পরিচালিত ডাউনলোডের পরিবর্তে একটি বিদ্যমান `cloudflared` বাইনারি ব্যবহার করুন                                                                               |
-| `CLOUDFLARED_PROTOCOL`                  | `http2`                   | পরিচালিত কুইক টানেলের জন্য পরিবহন (`http2`, `quic`, বা `auto`)                                                                                             |
-| `OMNIROUTE_MEMORY_MB`                   | `512`                     | MB এ Node.js হিপ সীমা                                                                                                                                      |
-| `PROMPT_CACHE_MAX_SIZE`                 | `50`                      | সর্বোচ্চ প্রম্পট ক্যাশে এন্ট্রি                                                                                                                            |
-| `SEMANTIC_CACHE_MAX_SIZE`               | `100`                     | সর্বোচ্চ শব্দার্থিক ক্যাশে এন্ট্রি                                                                                                                         |
+| পরিবর্তনশীল                             | ডিফল্ট                    | বর্ণনা                                                                                                                                                       |
+| --------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `JWT_SECRET`                            | _(স্বয়ংক্রিয়ভাবে তৈরি)_ | JWT সাইনিং সিক্রেট — প্রথম রানে স্বয়ংক্রিয়ভাবে জেনারেট হয় এবং `server.env` তে টিকে থাকে; যখন ডেটা ডিরেক্টরিটি ক্ষণস্থায়ী হয় তখন এটি স্পষ্টভাবে সেট করুন |
+| `INITIAL_PASSWORD`                      | _(আনসেট)_                 | প্রথম লগইন পাসওয়ার্ড। npm/source ইনস্টল `CHANGEME` দিয়ে শুরু হয়: এটি প্রতিস্থাপন করুন। আনসেট: অনবোর্ডিং উইজার্ড                                           |
+| `DATA_DIR`                              | `~/.omniroute`            | ডেটা ডিরেক্টরি (ডিবি, ব্যবহার, লগ)                                                                                                                           |
+| `PORT`                                  | ফ্রেমওয়ার্ক ডিফল্ট       | পরিষেবা পোর্ট (উদাহরণস্বরূপ `20128` )                                                                                                                        |
+| `HOSTNAME`                              | ফ্রেমওয়ার্ক ডিফল্ট       | হোস্ট বাঁধুন (Docker ডিফল্ট `0.0.0.0`)                                                                                                                       |
+| `NODE_ENV`                              | রানটাইম ডিফল্ট            | স্থাপনের জন্য `production` সেট করুন                                                                                                                          |
+| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20128`  | পাবলিক বেস URL ড্যাশবোর্ডে উপস্থিত হয়েছে এবং সার্ভারের কাছে উন্মুক্ত হয়েছে (লেগেসি `BASE_URL` প্রতিস্থাপন করে)                                             |
+| `NEXT_PUBLIC_CLOUD_URL`                 | `https://omniroute.dev`   | ক্লাউড সিঙ্ক এন্ডপয়েন্ট বেস URL (লেগেসি `CLOUD_URL` প্রতিস্থাপন করে)                                                                                        |
+| `API_KEY_SECRET`                        | _(স্বয়ংক্রিয়ভাবে তৈরি)_ | জেনারেটেড API কীগুলির জন্য HMAC সিক্রেট — প্রথম রানে স্বয়ংক্রিয়ভাবে তৈরি হয় এবং `server.env` এ টিকে থাকে                                                  |
+| `REQUIRE_API_KEY`                       | `false`                   | `/v1/*` এ Bearer API কী প্রয়োগ করুন                                                                                                                         |
+| `ALLOW_API_KEY_REVEAL`                  | `false`                   | প্রমাণীকৃত ড্যাশবোর্ড ব্যবহারকারীদের চাহিদা অনুযায়ী সম্পূর্ণ সঞ্চিত API কী মান প্রকাশ করার অনুমতি দিন                                                       |
+| `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES` | `70`                      | ক্যাশড প্রোভাইডার লিমিট ডেটার জন্য সার্ভার-সাইড রিফ্রেশ ক্যাডেন্স; UI রিফ্রেশ বোতাম এখনও ম্যানুয়াল সিঙ্ক ট্রিগার করে                                        |
+| `DISABLE_SQLITE_AUTO_BACKUP`            | `false`                   | writes/import/restore এর আগে স্বয়ংক্রিয় SQLite স্ন্যাপশট নিষ্ক্রিয় করুন; ম্যানুয়াল ব্যাকআপ এখনও কাজ করে                                                  |
+| `APP_LOG_TO_FILE`                       | `true`                    | ডিস্কে অ্যাপ্লিকেশন এবং অডিট লগ আউটপুট সক্ষম করে৷                                                                                                            |
+| `AUTH_COOKIE_SECURE`                    | `false`                   | জোর করে `Secure` auth কুকি ( HTTPS রিভার্স প্রক্সির পিছনে)                                                                                                   |
+| `CLOUDFLARED_BIN`                       | আনসেট                     | পরিচালিত ডাউনলোডের পরিবর্তে একটি বিদ্যমান `cloudflared` বাইনারি ব্যবহার করুন                                                                                 |
+| `CLOUDFLARED_PROTOCOL`                  | `http2`                   | পরিচালিত কুইক টানেলের জন্য পরিবহন (`http2`, `quic`, বা `auto`)                                                                                               |
+| `OMNIROUTE_MEMORY_MB`                   | `512`                     | MB এ Node.js হিপ সীমা                                                                                                                                        |
+| `PROMPT_CACHE_MAX_SIZE`                 | `50`                      | সর্বোচ্চ প্রম্পট ক্যাশে এন্ট্রি                                                                                                                              |
+| `SEMANTIC_CACHE_MAX_SIZE`               | `100`                     | সর্বোচ্চ শব্দার্থিক ক্যাশে এন্ট্রি                                                                                                                           |
 
 সম্পূর্ণ পরিবেশ পরিবর্তনশীল রেফারেন্সের জন্য, [README](../README.md) দেখুন।
 
@@ -695,7 +703,7 @@ curl -X POST http://localhost:20128/api/provider-models \
 
 নোট:
 
-- OpenRouter এবং OpenAI/Anthropic-compatible প্রদানকারীদের থেকে পরিচালিত হয়** উপলব্ধ মডেল** শুধুমাত্র একই উপলব্ধ-মডেল তালিকায় সমস্ত জমি ম্যানুয়াল যোগ, আমদানি এবং স্বয়ংক্রিয়ভাবে সিঙ্ক করুন, তাই এই সরবরাহকারীদের জন্য আলাদা কাস্টম মডেল বিভাগ নেই।
+- OpenRouter এবং OpenAI/Anthropic-compatible প্রদানকারীদের থেকে পরিচালিত হয়** উপলব্ধ মডেল** শুধুমাত্র একই উপলব্ধ-মডেল তালিকায় সমস্ত জমি ম্যানুয়াল যোগ, আমদানি এবং স্বয়ংক্রিয়-সিঙ্ক, তাই এই সরবরাহকারীদের জন্য আলাদা কাস্টম মডেল বিভাগ নেই।
 - দ** কাস্টম মডেল** বিভাগটি এমন সরবরাহকারীদের জন্য উদ্দিষ্ট যারা পরিচালিত উপলব্ধ-মডেল আমদানি প্রকাশ করে না।
 
 ### কাস্টম OpenAI- সামঞ্জস্যপূর্ণ প্রদানকারী
@@ -816,7 +824,7 @@ curl http://localhost:20128/api/models/catalog
 - প্রথমে প্রয়োজন হলেই `cloudflared` ইনস্টল করতে সক্ষম করুন; পরে পুনরায় আরম্ভ করে একই পরিচালিত বাইনারি পুনরায় ব্যবহার করে
 - একটি OmniRoute বা কন্টেইনার পুনরায় চালু করার পরে দ্রুত টানেলগুলি স্বয়ংক্রিয়ভাবে পুনরুদ্ধার করা হয় না; প্রয়োজনে ড্যাশবোর্ড থেকে তাদের পুনরায় সক্রিয় করুন
 - টানেল URLs ক্ষণস্থায়ী এবং আপনি যখনই টানেল stop/start তখন পরিবর্তন হয়
-- সীমাবদ্ধ পাত্রে গোলমাল QUIC UDP বাফার সতর্কতা এড়াতে HTTP/2 পরিবহনে ডিফল্ট পরিচালিত কুইক টানেল
+- সীমাবদ্ধ পাত্রে কোলাহলপূর্ণ QUIC UDP বাফার সতর্কতা এড়াতে HTTP/2 পরিবহনে ডিফল্ট পরিচালিত কুইক টানেল
 - যদি আপনি পরিচালিত পরিবহন পছন্দ ওভাররাইড করতে চান তাহলে `CLOUDFLARED_PROTOCOL=quic` বা `auto` সেট করুন
 - যদি আপনি পরিচালিত ডাউনলোডের পরিবর্তে একটি পূর্ব-ইন্সটল করা `cloudflared` বাইনারি ব্যবহার করতে চান তাহলে `CLOUDFLARED_BIN` সেট করুন
 - Cloudflare কুইক টানেল, Tailscale ফানেল এবং ngrok টানেল প্যানেল দেখানো বা লুকানো যেতে পারে** সেটিংস → চেহারা** . একটি প্যানেল লুকানো একটি চলমান সুড়ঙ্গ বন্ধ করে না.
@@ -861,7 +869,7 @@ curl http://localhost:20128/api/models/catalog
 | **P2C (দুই পছন্দের ক্ষমতা)** | 2টি — অ্যাকাউন্ট এবং স্বাস্থ্যের জন্য রুট বেছে নেয়                                                               |
 | **এলোমেলো**                  | Fisher-Yates শাফেল ব্যবহার করে প্রতিটি অনুরোধের জন্য এলোমেলোভাবে একটি অ্যাকাউন্ট নির্বাচন করে                     |
 | **সবচেয়ে কম ব্যবহৃত**       | সবচেয়ে পুরনো `lastUsedAt` টাইমস্ট্যাম্প সহ অ্যাকাউন্টে যাওয়ার রুট, ট্রাফিক সমানভাবে বন্টন করে                   |
-| **খরচ অপ্টিমাইজড**           | সর্বনিম্ন অগ্রাধিকার মান সহ অ্যাকাউন্টে রুট, সর্বনিম্ন-খরচ প্রদানকারীদের জন্য অপ্টিমাইজ করা                       |
+| **খরচ অপ্টিমাইজ করা**        | সর্বনিম্ন অগ্রাধিকার মান সহ অ্যাকাউন্টের রুট, সর্বনিম্ন-খরচ প্রদানকারীদের জন্য অপ্টিমাইজ করা                      |
 
 **উন্নত কম্বো এবং স্বয়ংক্রিয় কৌশল** (কম্বো প্রতি কনফিগারযোগ্য বা `auto/*` উপসর্গের মাধ্যমে — দেখুন [AUTO-COMBO.md](../routing/AUTO-COMBO.md) ):
 
@@ -873,8 +881,8 @@ curl http://localhost:20128/api/models/catalog
 - `least-used` এবং `cost-optimized`
 - সমস্ত প্রার্থীদের মধ্যে`auto` — স্কোর-চালিত
 - `lkgp` (সর্বশেষ পরিচিত ভাল প্রদানকারী) — শেষ সফল প্রদানকারীকে পিন করে, তারপরে নিয়মে ফিরে আসে
-- `context-optimized` — সবচেয়ে বড় মুক্ত প্রসঙ্গ উইন্ডো সহ মডেলটি বেছে নেয়
-- ফলো-আপ টার্নের জন্য `context-relay` — দীর্ঘ-প্রসঙ্গ মডেল চেইন করে
+- `context-optimized` — প্রথমে সবচেয়ে বড় পরিচিত প্রসঙ্গ উইন্ডো দিয়ে মডেলটি চেষ্টা করে
+- যখন কথোপকথন অন্য অ্যাকাউন্টে চলে যায় তখন `context-relay` — অগ্রাধিকার আদেশ এবং একটি হ্যান্ডঅফ সারাংশ
 
 #### এক্সটার্নাল স্টিকি সেশন হেডার
 
@@ -965,7 +973,7 @@ omniroute combo create free-stack \
 
 #### 3. মাল্টিমোডাল/ভিশন এবং টেক্সট পাইপলাইন
 
-ইমেজ বোঝার এবং কোড জেনারেশন জড়িত ওয়ার্কফ্লোগুলির জন্য উচ্চ-গতির পাঠ্য প্রজন্মের সাথে বিশেষ দৃষ্টি মডেল জোড়া।
+ইমেজ বোঝার এবং কোড জেনারেশন জড়িত কর্মপ্রবাহের জন্য উচ্চ-গতির পাঠ্য প্রজন্মের সাথে বিশেষ দৃষ্টি মডেল যুক্ত করা।
 
 - **প্যাটার্ন** : একটি `Priority` কম্বো যা দৃষ্টি-সক্ষম মডেলগুলিকে প্রথমে তালিকাভুক্ত করে এবং একটি উচ্চ-থ্রুপুট text/code মডেল সর্বশেষে৷
 - **মডেল** :
@@ -1323,32 +1331,34 @@ curl -X POST http://localhost:20128/api/keys -H "Authorization: Bearer $OMNIROUT
 
 ## 💻 অভ্যন্তরীণ CLI
 
-সেটআপ, ডায়াগনস্টিকস এবং রানটাইম নিয়ন্ত্রণের জন্য OmniRoute-এর সঙ্গে একটি অভ্যন্তরীণ CLI (`omniroute …`) রয়েছে। এটি ড্যাশবোর্ডের **"CLI Tools" পৃষ্ঠা থেকে আলাদা**, যেখানে তৃতীয়-পক্ষের CLI-গুলোকে (Claude Code, Cursor, Codex, Cline, …) কনফিগার করা হয়, যাতে সেগুলো OmniRoute-এর সঙ্গে যোগাযোগ করতে পারে।
+OmniRoute সেটআপ, ডায়াগনস্টিকস এবং রানটাইম নিয়ন্ত্রণের জন্য একটি অভ্যন্তরীণ CLI (`omniroute …`) পাঠায়। এই** ড্যাশবোর্ডে "CLI টুলস" পৃষ্ঠা থেকে আলাদা করুন** , যা তৃতীয় পক্ষের CLIs কনফিগার করে (Claude কোড, Cursor, Codex, Cline, …) যাতে তারা OmniRoute সাথে কথা বলতে পারে।
 
 ```bash
-omniroute setup                    # ইন্টার্যাক্টিভ উইজার্ড (পাসওয়ার্ড, প্রোভাইডার, কম্বো)
-omniroute setup --non-interactive  # CI-বান্ধব
-omniroute doctor                   # স্বাস্থ্য ডায়াগনস্টিকস (ডেটা ডিরেক্টরি, DB, প্রোভাইডার, পোর্ট)
-omniroute providers available      # সমর্থিত প্রোভাইডারগুলোর তালিকা দেখান
-omniroute providers list           # কনফিগার করা সংযোগগুলোর তালিকা দেখান
-omniroute providers test <id>      # কোনো প্রোভাইডার সংযোগের লাইভ পরীক্ষা করুন
-omniroute combos list              # কম্বোগুলোর তালিকা দেখান
-omniroute combos switch <name>     # ডিফল্ট কম্বো নির্ধারণ করুন
-omniroute models                   # উপলভ্য মডেলগুলোর তালিকা দেখান (--json, --search)
-omniroute keys add | list | remove # টার্মিনাল থেকে API কী পরিচালনা করুন
-omniroute backup                   # কনফিগারেশন + DB-এর স্ন্যাপশট নিন
-omniroute restore [<timestamp>]    # একটি স্ন্যাপশট থেকে পুনরুদ্ধার করুন
-omniroute health                   # বিস্তারিত স্বাস্থ্যতথ্য (ব্রেকার, ক্যাশ, মেমরি)
-omniroute quota                    # প্রোভাইডারের কোটা ব্যবহার
-omniroute mcp status               # MCP সার্ভারের অবস্থা
-omniroute a2a status               # A2A সার্ভারের অবস্থা
-omniroute tunnel list|create|stop  # Cloudflare/Tailscale/ngrok টানেল
-omniroute reset-password           # অ্যাডমিন পাসওয়ার্ড রিসেট করুন
-omniroute --mcp                    # stdio-এর মাধ্যমে MCP সার্ভার চালু করুন
-omniroute --port 3000              # কাস্টম পোর্টে সার্ভার চালু করুন
+omniroute setup                    # Interactive wizard (password, providers, combos)
+omniroute setup --non-interactive  # CI-friendly
+omniroute doctor                   # Local diagnostics (config, DB, ports, Node runtime, native deps)
+omniroute chat "<prompt>"          # One-shot chat prompt (also --file / --stdin)
+omniroute repl                     # Interactive terminal chat (/model, /combo, /skill, /memory)
+omniroute providers available      # List supported providers
+omniroute providers list           # List configured connections
+omniroute providers test <id>      # Live test a provider connection
+omniroute combos list              # List combos
+omniroute combos switch <name>     # Set default combo
+omniroute models                   # List available models (--json, --search)
+omniroute keys add | list | remove # Manage API keys from the terminal
+omniroute backup                   # Snapshot config + DB
+omniroute restore [<timestamp>]    # Restore from a snapshot
+omniroute health                   # Detailed health (breakers, cache, memory)
+omniroute quota                    # Provider quota usage
+omniroute mcp status               # MCP server status
+omniroute a2a status               # A2A server status
+omniroute tunnel list|create|stop  # Cloudflare/Tailscale/ngrok tunnels
+omniroute reset-password           # Reset the admin password
+omniroute --mcp                    # Start MCP server over stdio
+omniroute --port 3000              # Start the server on a custom port
 ```
 
-পরামর্শ: অস্বাস্থ্যকর প্রোভাইডার সংযোগ সম্পর্কে সতর্কতা পেতে আপনার মনিটরিং টুলের সঙ্গে `omniroute doctor --json` ব্যবহার করুন।
+টিপ: একটি ভাঙা স্থানীয় ইনস্টলে সতর্ক করতে আপনার মনিটরিং টুলের সাথে `omniroute doctor --json` যুক্ত করুন। `doctor` প্রদানকারী সংযোগ পরীক্ষা করে না; এর জন্য `omniroute providers test <id>` ব্যবহার করুন।
 
 ---
 

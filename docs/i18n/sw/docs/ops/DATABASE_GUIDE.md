@@ -246,13 +246,13 @@ Ukaguzi wa mabadiliko (`scripts/check/migration-commutation.ts`) huunda hifadhid
 
 Ili kutekeleza ulinganisho sawa ndani ya nchi, pitisha msingi kwa uwazi, kwa mfano `npm run check:migration-numbering -- --base origin/<base-branch>`, au `npm run check:migration-numbering -- --base-latest-tag` ili kulinganisha na toleo jipya zaidi.
 
-### Converting an Open PR's `NNN` Migration
+### Inabadilisha Uhamiaji wa Open PR's `NNN`
 
 Ombi la kuvuta lililofunguliwa kabla ya swichi bado inaweza kubeba faili mfuatano kama vile `242_add_widgets.sql`. Nambari za zamani juu ya `241` zimekataliwa, kwa hivyo zibadilishe kabla ya kuunganishwa:
 
 1. **Badilisha jina la faili na jenereta, ukihifadhi maelezo.** Endesha `npm run db:new-migration -- <same description>` ili kupata jina jipya, sogeza SQL ndani yake, na ufute faili ya zamani `NNN_`. Maelezo lazima yabaki sawa: ingizo la uoanifu lililo hapa chini linalingana nayo.
 2. **Ongeza ingizo la uoanifu ikiwa hifadhidata inayoendelea iliendesha nambari ya zamani.** Ikiwa hifadhidata yoyote ambayo imehifadhiwa (homolog, a VPS, usakinishaji wa mchangiaji mwenyewe) iliendesha muundo wa PR na faili ya `NNN_`, ongeza `{ fromVersion: "<NNN>", fromName: "<description>", toVersion: "<YYYYMMDDHHMMSS>", toName: "<description>" }` kwa `RENAMED_MIGRATION_COMPATIBILITY` in `src/lib/db/migrationRunner/constants.ts`. Hii ni** inahitajika kwa `237` hadi `241`** : nafasi hizo sasa zinashikilia kanuni `237_usage_history_calculated_cost.sql`, `238_codex_connection_fences.sql`, `239_call_logs_pending_detail_index.sql`, `240_provider_node_custom_json_config.sql` na `241_seen_models.sql`, na bila ingizo hifadhidata kama hiyo huruka uhamiaji wa kisheria milele na kuendesha iliyobadilishwa tena. Pia hufanya kazi kwa nafasi ambayo inakaa tupu, kama vile `242`, wakati marudio ni muhuri wa muda. Unapokuwa na shaka, ongeza kiingilio. Ambapo unaiongeza katika safu haijalishi: wakati nafasi inayolengwa ya ingizo bado inashikilia safu ambayo ingizo lingine linasogea (kwa mfano `237` iliyoshikilia safu mlalo PR huku safu ya `usage_history_calculated_cost` ya zamani ikingoja kuingia `237`), mkimbiaji huruhusu ingizo hilo kusubiri hadi nafasi iwe huru. Mzozo wa kweli pekee, kama vile nafasi inayoshikiliwa na safu mlalo hakuna ingizo linalosogezwa, au maingizo mawili ambayo hubadilishana nafasi, husimamisha buti na `Cannot reconcile ...`.
-3. **Weka SQL kutokuwa na uwezo** (`CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, `INSERT OR IGNORE`), kwa sababu uhamiaji uliogeuzwa unaweza kukutana na hifadhidata ambapo schema yake tayari ipo.
+3. **Weka SQL kutokuwa na uwezo** (`CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, `INSERT OR IGNORE`), kwa sababu uhamiaji uliobadilishwa unaweza kukutana na hifadhidata ambapo schema yake tayari ipo.
 4. **Sogeza vipochi maalum vilivyo na ufunguo wa toleo.** Ikiwa PR iliongeza kipochi kwa nambari yake ya zamani katika `isSchemaAlreadyApplied()` (`src/lib/db/migrationRunner.ts`) au katika `OPTIONAL_FTS5_MIGRATION_VERSIONS` (`src/lib/db/migrationRunner/constants.ts`), badilisha kitufe hadi muhuri mpya wa saa.
 
 `tests/unit/db/codex-fence-migration-rename.test.ts` ni mfano wa kufanya kazi wa jaribio la uhamiaji uliopewa jina jipya.
@@ -268,7 +268,7 @@ Wakati wa kuanza, `migrationRunner.ts`:
 1. Inaunda jedwali `_omniroute_migrations` ikiwa haipo
 2. Hoja za uhamishaji ambao tayari umetumika
 3. Hutumia uhamishaji wowote mpya kwa mpangilio, kila moja katika muamala
-4. Hurekodi kila uhamishaji uliotumika kwa muhuri wa muda
+4. Hurekodi kila uhamaji uliotumika kwa muhuri wa muda
 
 ```ts
 // src/lib/db/migrationRunner.ts (simplified)
@@ -307,7 +307,7 @@ Tumia vifungu vya `IF NOT EXISTS`, `IF EXISTS`, na `OR IGNORE` / `OR REPLACE` kw
 1. **Unda faili na jenereta** : `npm run db:new-migration -- <description>` (kwa mfano `npm run db:new-migration -- add combo priority`). Huandika `src/lib/db/migrations/<YYYYMMDDHHMMSS>_<description>.sql` na saa ya sasa UTC na kichwa cha maoni, kusonga mbele kwa sekunde moja ikiwa muhuri huo wa muda umechukuliwa, na kamwe haubadilishi faili. Usichague nambari kwa mkono.
 2. **Tumia DDL salama** : `CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN`
 3. **Jaza data kwa uangalifu** : tumia `UPDATE ... WHERE ...` kushughulikia safu mlalo zilizopo
-4. **Angalia utaratibu na jina** : `npm run test:migrations:fresh` (uhamiaji wote kwenye hifadhidata tupu) na `npm run check:migration-numbering`
+4. **Angalia utaratibu na jina** : `npm run test:migrations:fresh` (uhamiaji wote kwenye hifadhidata tupu) na `npm run check:migration-numbering`. Ndoano ya awali ya husky huendesha `check:migration-numbering` yenyewe wakati ahadi inaweka faili chini ya `src/lib/db/migrations/`, kwa hivyo jina lililochaguliwa kwa mkono au lililoundwa vibaya (kwa mfano `242_x.sql`) hushindwa kujitolea kwa karibu na ujumbe sawa CI. Ndoano huangalia majina, nakala na mfululizo wa `001`-`241` waliohifadhiwa tu; kulinganisha na msingi wa PR (kuondolewa, kubadilishwa jina au nje ya mpangilio) bado kunaendelea katika CI
 5. **Jaribu kwenye nakala** : usiwahi kuendesha uhamaji ambao haujajaribiwa kwenye uzalishaji
 6. **Jedwali lililoundwa kutoka kwa msimbo linahitaji uhamishaji pia** : ikiwa moduli pia inaunda meza kwa uvivu (`CREATE TABLE IF NOT EXISTS`, iliyohifadhiwa kama njia ya kujiponya), uhamiaji lazima uunde kwa DDL sawa. Vinginevyo usakinishaji safi na usakinishaji ulioboreshwa huishia na schemas tofauti, kulingana na ikiwa njia hiyo ya msimbo ilienda. `tests/unit/db/lazy-table-migration-guard.test.ts` huchanganua `src/` na `open-sse/` na kushindwa kwenye `CREATE` mvivu bila kuhama (#20557). Mfano: `src/lib/db/migrations/20261118120853_compression_run_telemetry.sql`.
 

@@ -4,7 +4,7 @@
 
 ---
 
-> **Isi mmalite nke eziokwu:** `src/lib/db/reasoningCache.ts`, `open-sse/services/reasoningCache.ts`** Emelitere ikpeazụ:** 2026-06-28 — v3.8.40
+> **Isi mmalite nke eziokwu:** `src/lib/db/reasoningCache.ts`, `open-sse/services/reasoningCache.ts`
 
 OmniRoute na-ejide `reasoning_content` inyeaka emepụtara site n'ụdị ụdị echiche wee na-emegharị ya n'ụzọ doro anya na arịrịọ ọtụtụ ntụgharị mgbe onye na-eweta elu chọrọ ya. Nke a na-ewepụ njehie HTTP 400 nke ndị na-eweta ọrụ siri ike na-ebuli mgbe mkparịta ụka onye ahịa na-efunahụ echiche ntụgharị mbụ.
 
@@ -18,7 +18,7 @@ Param Incorrect: The reasoning_content in the thinking mode must be passed back 
 
 Mana ndị ahịa na-ahụkarị (Cursor, Cline, Roo Code, OpenAI SDK) wepụ `reasoning_content` na akụkọ ihe mere eme ha na-emegharị. OmniRoute na-eweghachi ya site na cache n'akụkụ sava ka arịrịọ nke elu na-ahụ anya na-agbanwe agbanwe. Esemokwu #1628 webatara ntachi obi memory/SQLite ngwakọ ka cache wee dịrị ndụ usoro malitegharịa.
 
-## Nhazi
+## Nrụpụta ihe owuwu
 
 ```
 Turn N (assistant generates):

@@ -89,52 +89,30 @@ Radar 由 `RADAR_ENABLED` 功能旗標進行端對端管控
 
 ---
 
-## 資料同步是「獨立」的選擇加入項目 — 隱私承諾
+## 資料同步是SEPARATE選擇加入—隱私承諾
 
-開啟 `RADAR_ENABLED` 只會解鎖 UI。同步摘要需要第二個
-獨立的選擇加入設定，其儲存於 `radar_settings.opt_in`（`src/lib/db/radar.ts`，
-遷移檔案 `136_radar_cache_settings.sql`）。`syncRadar()` 會在發出任何網路呼叫前，同時檢查旗標_與_
-選擇加入設定：
+打開`RADAR_ENABLED`僅解鎖UI。同步 feed 需要儲存在`radar_settings.opt_in`中的第二個獨立選擇加入（`src/lib/db/radar.ts`、遷移`136_radar_cache_settings.sql`）。 `syncRadar()`在進行任何網路呼叫之前檢查標誌並選擇加入：
 
 ```
-旗標關閉        → { status: "disabled" }   — 不會發出網路呼叫
-未選擇加入      → { status: "opt_out" }    — 不會發出網路呼叫
+Flag off      → { status: "disabled" }   — no network call
+Opt-in false  → { status: "opt_out" }    — no network call
 ```
 
-兩者皆開啟時，同步流程如下：
+當兩者都開啟時，同步路徑為：
 
-1. 對 `GET <feed base URL>/v1/catalog/latest` 發出請求，並附上 `x-omniroute-radar-schema: 2` 及可選的
-   `Authorization: Bearer <supporter key>` 標頭（見下文）。當未提供結構描述標頭時，伺服器預設提供另行
-   簽署的 v1 過渡成品，讓已安裝的舊版用戶端能繼續
-   接收更新。
-2. 這是僅下載的應用程式流程，但仍屬於 HTTPS 請求。託管的
-   基礎設施會收到一般連線中繼資料，例如來源 IP。設定贊助者
-   金鑰後，同步也會在 Bearer 標頭中傳送該金鑰，讓服務可以確認
-   權益。在上述證據邊界所識別的確切私有伺服器修訂版本中，
-   摘要請求計量使用金鑰雜湊、彙總使用量，以及每日輪替的 IP 截短 HMAC，
-   供人工濫用審查使用；這些資料表不會以原始形式持久保存金鑰或 IP。
-   基礎設施存取記錄與加密的傳遞寄件匣屬於彼此獨立的營運
-   邊界。
-3. OmniRoute 絕不會將提示詞、回應、對話、提供者認證資訊、模型流量、
-   運作時間、延遲或本機提供者組態傳送至 Radar 服務。
-4. 回應會在本機進行驗證、確認有效性並快取（請參閱
-   [安全性模型](#security-model)）。Radar 恰好有四條伺服器端網路路徑：
-   用於目錄的 `syncRadar()`、用於推薦的 `syncRadarReferrals()`，以及
-   用於贊助者專屬優惠與 Intel 的 `syncRadarOffers()` / `syncRadarIntel()`。
+1. `GET <feed base URL>/v1/catalog/latest`與`x-omniroute-radar-schema: 2`和可選的`Authorization: Bearer <supporter key>`標頭（見下文）。當架構標頭不存在時，伺服器預設使用單獨簽署的 v1 轉換工件，因此較舊安裝的用戶端會繼續接收更新。
+2. 這是一個僅下載的應用程式流程，但它仍然是一個HTTPS請求。託管基礎設施接收普通連接元數據，例如來源IP。配置支持者金鑰後，sync 也會在 Bearer 標頭中傳送該金鑰，以便服務可以解析權利。在上述證據邊界中確定的確切私有伺服器修訂版中，提要請求會計使用密鑰散列、聚合使用以及IP的每日輪換截斷HMAC進行手動濫用審查；這些表既不保留原始形式的密鑰也不保留IP 。基礎設施存取日誌和加密的交付寄件箱是獨立的操作邊界。
+3. OmniRoute絕不會向 Radar 服務發送提示、回應、對話、提供者憑證、模型流量、正常運作時間、延遲或本機提供者配置。
+4. 回應經過驗證、確認並在本地快取（請參閱[安全模型](#security-model)）。 Radar 恰好有四個伺服器端網路路徑： `syncRadar()`用於目錄， `syncRadarReferrals()`用於推薦， `syncRadarOffers()` / `syncRadarIntel()`用於僅限支持者的優惠和英特爾。
 
-**贊助者金鑰**是可選的 Bearer 權杖（`radar_settings.supporter_key`），
-可讓摘要服務決定要提供哪一個層級（請參閱
-[層級](#tiers-community-and-live)）。其特性如下：
+目錄檢查每 24 小時運行一次。當經過驗證的 feed 仍然帶有快取的版本和層時，sync 會保留快取的有效負載，更新`fetchedAt`，並且下一次檢查會在 24 小時後進行，而不是在下一個每小時的時間點進行。
 
-- 使用與提供者認證資訊相同的 AES-256-GCM `encrypt()`/`decrypt()`
-  輔助函式（`src/lib/db/encryption.ts`）進行**靜態加密**儲存。
-- 透過 `POST /api/radar/settings`（`{ supporterKey: "omr_" + 40 hex chars }`）設定，且
-  **絕不會原樣回傳** — 回應會傳回遮罩後的形式（`omr_****abcd`）。
-- 變更或清除金鑰時，會以不可分割的方式使目錄、推薦、優惠及 Intel 快取失效。
-  下次同步／讀取時，會在伺服器端確認新的權益；儲存金鑰本身不會
-  發出網路請求，也不會消耗單次使用的啟用金鑰。
-- 同步 GET 會將其作為 Bearer 權杖傳送至摘要服務 — 金鑰的其他任何資訊
-  都不會離開用戶端。
+這**支持者鑰匙**是一個可選的 Bearer 令牌 (`radar_settings.supporter_key`)，它讓 feed 服務決定提供哪個層（請參閱[Tiers](#tiers-community-and-live) ）。這是：
+
+- 已儲存**靜態加密**使用與提供者憑證相同的AES-256-GCM `encrypt()`/`decrypt()`幫助程式 (`src/lib/db/encryption.ts`)。
+- 透過`POST /api/radar/settings` (`{ supporterKey: "omr_" + 40 hex chars }`) 和**從未迴響**—回應傳回屏蔽形式 (`omr_****abcd`)。
+- 以原子方式更改或清除它會使目錄、引用、優惠和英特爾快取失效。下一個sync/read在伺服器端解析新的權利；保存金鑰本身不會發出網路請求或消耗一次性啟動金鑰。
+- 作為同步GET —上的承載令牌發送到來源服務，有關密鑰的任何其他內容都不會離開客戶端。
 
 ---
 
@@ -330,62 +308,47 @@ version, tier }` 傳回——儀表板顯示的是此值，絕不是未處理的
 
 ---
 
-## 讀取時的覆疊合併規則
+## 讀取時疊加合併規則
 
-`applyFeed()`（`src/lib/radar/applyFeed.ts`）會在 `getRadarCatalog()` 內部的**讀取時**，將快取的摘要合併到靜態基準之**上**。基準陣列（`FREE_MODEL_BUDGETS`）絕不會被修改——每次呼叫都會重新計算一個 `MergedEntry[]`。
+`applyFeed()` (`src/lib/radar/applyFeed.ts`) 合併快取的 feed**超過**靜態基線為**閱讀時間**，在`getRadarCatalog()`內。基線數組 (`FREE_MODEL_BUDGETS`) 永遠不會發生變化— a `MergedEntry[]`在每次呼叫時都會重新計算。
 
-四項規則，依優先順序排列：
+四個規則，依優先順序排列：
 
-1. **摘要絕不覆寫本機覆寫值。**以欄位為單位：若操作者已自訂某個項目的欄位（`localOverrides` 對應表，以 `provider:modelId` 為鍵），則略過摘要中該特定欄位的值——以操作者的值為準。
-2. **`enabled: false` 會停用項目，並附帶來源資訊。**若摘要項目關閉某個項目，合併結果會設定 `enabled: false` 與 `disabledBy: "radar"`，讓 UI 可以解釋項目為何從可用變為停用。
-3. **摘要中不存在的使用者新增項目會原封不動地保留。**僅存在於基準中（或在本機新增）且沒有對應摘要項目的項目，會保持不變地通過。
-4. **已設墓碑的項目絕不會復活。**若操作者明確刪除了某個項目（`tombstones` 集合），即使摘要在後續版本中重新加入該 `provider:modelId`，也不會將其恢復。
+1. **Feed 永遠不會覆蓋本地覆蓋。**每個欄位：如果操作員在條目上自訂了一個欄位（`localOverrides`映射、鍵控`provider:modelId`），則該特定欄位的提要值將被跳過—操作員的值獲勝。
+2. **`enabled: false`禁用該條目，並具有出處。**關閉條目的提要條目會在合併結果上設定`enabled: false`和`disabledBy: "radar"` ，因此UI可以解釋_為什麼_條目從可用變為停用。
+3. **提要中不存在的使用者新增的條目將保持不變。**僅存在於基準中（或在本機新增）且沒有相應提要條目的條目將保持不變。
+4. **墓碑化的條目永遠不會復活。**如果操作員明確刪除了一個條目（`tombstones`集），則在更高版本中重新添加該`provider:modelId`的 feed 不會將其恢復。
 
-可編輯欄位與墓碑會持久保存於 `radar_local_model_state`（遷移 `153_radar_local_model_state.sql`）。公開 DB 配接器（`src/lib/db/radar.ts`）會將這些資料列轉換成 `applyFeed()` 使用的 `localOverrides` 對應表與 `tombstones` 集合；正式環境的 `getRadarCatalog()` 會在功能旗標、快取及結構閘門通過後載入該狀態。操作者只能編輯 `displayName` 與 `enabled`。提供者／模型身分、摘要來源、配額、功能、服務條款及設定資料都無法透過此介面寫入。
+可編輯欄位和邏輯刪除保留在`radar_local_model_state`中（遷移`153_radar_local_model_state.sql`）。公共DB適配器 (`src/lib/db/radar.ts`) 將這些行轉換為`applyFeed()`使用的`localOverrides`映射和`tombstones`集；生產`getRadarCatalog()`在標誌、快取和模式閘通過後載入該狀態。只有`displayName`和`enabled`是操作員可編輯的。 Provider/model身分、提要出處、配額、功能、 ToS和設定資料無法透過此表面寫入。
 
-儀表板提供四項本機操作：
+儀表板公開了四個本地操作：
 
-- **編輯**會變更本機顯示名稱與啟用狀態。
-- **重設本機變更**會清除兩個可編輯欄位，但不會變更墓碑。
-- **隱藏**會建立墓碑，使後續摘要更新無法重新建立該資料列。
-- **還原**會移除墓碑；任何另外儲存的覆寫值仍然有效。
+- **編輯**變更本機顯示名稱和啟用狀態。
+- **重置本地更改**清除兩個可編輯欄位而不更改邏輯刪除。
+- **隱藏**建立墓碑，因此以後的提要更新無法重新建立該行。
+- **恢復**移除墓碑；任何單獨保存的覆蓋仍然有效。
 
-摘要中的 `enabled: false` 仍屬安全性例外：它會優先於過時的本機 `enabled: true`，維持合併項目的停用狀態，並記錄 `disabledBy: "radar"`。
+feed `enabled: false`仍然是安全例外：它戰勝了過時的本地`enabled: true`，保持合併條目禁用，並記錄`disabledBy: "radar"`。
 
-目錄發布使用 `schemaVersion: 2`。`contextWindow` 以及 `tools`、`vision` 和
-`thinking` 各自獨立為 `number | null`／`boolean | null`：`null` 表示未知，而
-`false` 表示經 D16 確認的提供者官方來源明確指出不具備該功能。
-OmniRoute 內部登錄檔／模型規格旗標絕不會直接提升為摘要事實。用戶端
-仍接受 v1 快照；由於舊版建置器使用 `false` 作為缺失值的預留值，因此 v1 的 `false` 會
-正規化為未知，而 v1 的 `true` 仍視為事實。未知的結構版本會以封閉方式失敗，而
-最後一份有效快取仍可使用。每個具有非 null 上下文／功能的 v2 模型都必須攜帶
-無須憑證的 HTTPS `metadataEvidenceUrls[]`；否則結構驗證會失敗，且快取
-不會被取代。目錄表格會將三種狀態分別呈現為 `✓`、`✕` 與 `?`。
+目錄出版物使用`schemaVersion: 2`。 `contextWindow`和`tools`、 `vision`和`thinking`中的每一個都是獨立的`number | null` / `boolean | null`： `null`表示未知，而`false`表示D16-confirmed官方提供者來源明確表示不存在該功能。內部OmniRoute registry/model-spec標誌永遠不會直接提升為 feed 事實。客戶端仍然接受v1快照；因為舊的建構器使用`false`作為缺席佔位符，所以 v1 `false`被標準化為未知，而 v1 `true`仍然是事實。未知的架構版本無法關閉，並且最後一個有效的快取仍然可用。每個具有非空context/capability的 v2 模型都必須攜帶無憑證的HTTPS `metadataEvidenceUrls[]`；否則模式驗證失敗且快取不會被取代。目錄表將所有三種狀態呈現為`✓`、 `✕`和`?`。
 
-### 引導式組合與 MCP 存取
+### 引導連擊和MCP訪問
 
-已確認的 `familyId` 值會在讀取時的覆疊後保留，並驅動純函式
-`buildRadarComboSuggestions()` 模組（`src/lib/radar/comboSuggestions.ts`）。只有當至少兩個不同提供者具有有效連線，且公開完全相符的精選模型 ID 時，才會建議該系列。停用的模型、非使用中提供者、缺少模型 ID、只有單一提供者的系列，以及語意不明確的別名／前綴比對，都會以封閉方式失敗。建議會使用現有的 `priority` 策略，優先排列每月週期性預算最高者；UI 僅會透過 `POST /api/combos` 建立這些組合。
+確認的`familyId`值在讀取時間覆蓋後仍然存在，並驅動純`buildRadarComboSuggestions()`模組 (`src/lib/radar/comboSuggestions.ts`)。僅當至少兩個不同的提供者俱有活動連接並公開精確的策劃模型ID時才建議使用系列。禁用的模型、不活動的提供者、缺少模型IDs、單例係列和不明確的alias/prefix匹配失敗關閉。建議使用現有的`priority`策略，首先訂購最大的經常性每月預算； UI僅透過`POST /api/combos`建立它們。
 
-引導式 UI 位於 `/dashboard/radar/combos`。它只會讀取本機的
-`GET /api/radar/catalog` 與 `GET /api/combos/builder/options` 端點。它絕不會觸發 Radar 同步、
-讀取提供者憑證，或直接寫入組合資料庫。
+導遊UI住在`/dashboard/radar/combos`。它僅讀取本地`GET /api/radar/catalog`和`GET /api/combos/builder/options`端點。它永遠不會觸發雷達同步、讀取提供者憑證或直接寫入組合資料庫。
 
-MCP 用戶端可透過 `omniroute_radar_catalog`（`read:radar`）讀取相同的本機投影。
-可選的 `provider`、`familyId` 與 `enabledOnly` 篩選條件，會在本機執行一次
-`GET /api/radar/catalog` 讀取後進行評估。其封閉式輸出包含目錄中繼資料，以及提供者／模型、
-顯示名稱、`familyId`、配額、功能、啟用狀態、來源與 `disabledBy`；設定 URL、
-步驟、連線、電子郵件地址、金鑰與推薦資料絕不會被回傳。此工具為
-唯讀，且絕不會叫用 `/api/radar/sync`。
+MCP客戶端可以使用`omniroute_radar_catalog` (`read:radar`) 讀取相同的本機投影。可選的`provider`、 `familyId`和`enabledOnly`過濾器在一次本地`GET /api/radar/catalog`讀取後進行評估。其關閉輸出包括目錄元資料以及provider/model、顯示名稱、 `familyId`、配額、功能、啟用狀態、起源和`disabledBy`；setup URLs、步驟、連線、電子郵件地址、金鑰和推薦資料永遠不會回傳。該工具是唯讀的，從不呼叫`/api/radar/sync`。當快取的提要早於已安裝的目錄時， `meta.olderThanRelease`為`true` ，並且該工具從已安裝的目錄中返回模型，並應用了本地覆蓋和邏輯刪除。
 
-### 來源標記
+### 出處標記
 
-每個合併後的項目都帶有 `origin` 欄位，UI 會將其呈現為徽章：
+每個合併的條目都帶有一個`origin`字段， UI呈現為徽章：
 
-- `"baseline"` — 完全沿用靜態發行目錄，未經修改。
-- `"radar"` — 一個或多個欄位已由資訊源重新整理。
-- `"local"` — 操作者已在此項目上設定至少一項本機覆寫（依據規則 1，
-  無論資訊源的內容為何，本機覆寫一律優先）。
+- `"baseline"` —未觸及靜態發布目錄。
+- `"radar"` —一個或多個欄位已由提要刷新。
+- `"local"` —操作員對此條目至少有一個本地覆蓋（本地覆蓋總是勝過根據規則 1 的提要，無論提要說什麼）。
+
+---
 
 ## 本機介面 — 絕不作為資訊來源代理
 

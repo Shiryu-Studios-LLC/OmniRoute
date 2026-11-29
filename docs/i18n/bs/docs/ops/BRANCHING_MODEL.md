@@ -42,13 +42,13 @@ flowchart LR
 Kada se izdanje usaglašava, otvara se problem markera označen `release-freeze`. To** ne zaustavlja razvoj** :
 
 - Zamrznuti `release/vX.Y.Z` pripada kapetanu koji je otpustio taj brod.
-- `release/vX+1` sljedećeg ciklusa se isječe od smrznutog vrha tako da saradnici nastavljaju s radom.
+- `release/vX+1` sljedećeg ciklusa se isječe iz smrznutog vrha tako da suradnici nastavljaju s radom.
 - Otvoreni PRs koji još uvijek ciljaju zamrznutu granu bi trebao biti** retargeted** na aktivnu (najvišu) `release/v*` granu.
 
 Provjerite postoji li otvoreno zamrzavanje prije nego pretpostavite da je grana koju želite spojiva:
 
 ```bash
-gh issue list --repo diegosouzapw/OmniRoute --label release-freeze --state open
+gh issue list --repo cheaper-inference/OmniRoute --label release-freeze --state open
 ```
 
 Mehanika spajanja (vlasnik `queue` label → Mergify) je dokumentirana u [MERGE_TRAIN.md](./MERGE_TRAIN.md).

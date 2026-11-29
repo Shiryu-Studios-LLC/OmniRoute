@@ -13,11 +13,13 @@ Predvolená politika medzi poskytovateľmi umožňuje až tri pokusy poskytovate
 ## Kde platí
 
 - **kombá** zlyhanie medzi ich cieľmi podľa vlastnej stratégie a nastavenia komba.
-- **Holé ID modelu** (bez predpony `provider/` ), ktorú obsluhuje niekoľko aktívnych poskytovateľov, bez kombinácie tohto presného názvu, sa najprv odošle výberom z odvodenia poskytovateľa. Ak tento pokus zlyhá tak, že politika zlyhá, rovnaká požiadavka sa odošle ďalšiemu aktívnemu poskytovateľovi, ktorý poskytuje ID. Odpoveď nesie `x-omniroute-fallback-attempts` s počtom skúšaných poskytovateľov pred tým, ktorý odpovedal.
+- **Holé ID modelu** (bez predpony `provider/` ), ktorú poskytuje niekoľko aktívnych poskytovateľov, bez kombinácie tohto presného názvu, sa najprv odošle výberom z odvodenia poskytovateľa. Ak tento pokus zlyhá tak, že politika zlyhá, rovnaká požiadavka sa odošle ďalšiemu aktívnemu poskytovateľovi, ktorý poskytuje ID. Odpoveď nesie `x-omniroute-fallback-attempts` s počtom skúšaných poskytovateľov pred tým, ktorý odpovedal.
   - Každý náhradník je autorizovaný presne tak, ako keby si ho vybral záver. Cieľ, ktorý kľúč API blokuje alebo nepripúšťa, je preskočený bez upstream volania a klient dostane skutočnú upstream chybu, nie odmietnutie politiky pre cieľ, ktorý nikdy nepomenoval.
   - Iba neúspešná odpoveď sa posunie ďalej: po prvom streamovanom byte nič nezlyhá.
   - Núdzová výmena záložného modelu sa použije až po zlyhaní každého poskytovateľa požadovaného modelu.
   - Žiadosť pripojená k pripojeniu (`x-omniroute-connection`) na ňom zostane.
   - Predpona id (`provider/model`) sa nikdy nepresmeruje k inému poskytovateľovi.
 
-Stavy obvodu sú `closed`, `open` a `half_open`. Ochladzovanie naplánuje ohraničenú sondu; úspešná sonda uzatvorí okruh a neúspešná sonda ho znovu otvorí.
+Stavy obvodu sú `closed`, `open` a `half_open`. Cooldown naplánuje ohraničenú sondu; úspešná sonda uzatvorí okruh a neúspešná sonda ho znovu otvorí.
+
+Zlyhanie poskytovateľa beží vo vnútri brány. Správanie klienta počas výpadku brány nájdete v [časti Keď je samotná OmniRoute nedostupná](architecture/RESILIENCE_GUIDE.md#when-omniroute-itself-is-unreachable).

@@ -4,7 +4,7 @@
 
 ---
 
-> **Sandhedens kilde:** `src/lib/db/reasoningCache.ts`, `open-sse/services/reasoningCache.ts`** Sidst opdateret:** 2026-06-28 — v3.8.40
+> **Sandhedens kilde:** `src/lib/db/reasoningCache.ts`, `open-sse/services/reasoningCache.ts`
 
 OmniRoute fanger assistent `reasoning_content` produceret af tænkende modeller og afspiller det gennemsigtigt på multi-turn anmodninger, når upstream udbyderen kræver det. Dette eliminerer de HTTP 400-fejl, som strenge udbydere rejser, når en klients samtalehistorik mangler den forudgående turs begrundelse.
 
@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS reasoning_cache (
 );
 ```
 
-Indekser: `expires_at`, `provider`, `model`, `created_at`. `expires_at` er gemt som Unix epoke sekunder; SELECT laget normaliserer ældre tekstværdier via `EXPIRES_AT_EPOCH_SQL`.
+Indekser: `expires_at`, `provider`, `model`, `created_at`. `expires_at` er gemt som Unix-epokesekunder; SELECT laget normaliserer ældre tekstværdier via `EXPIRES_AT_EPOCH_SQL`.
 
 ## Udbyder / Model Detektion
 

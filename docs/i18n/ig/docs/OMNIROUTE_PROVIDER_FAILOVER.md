@@ -21,3 +21,5 @@ Amụma ndị na-eweta obe na-adịghị mma na-enye ohere ruo mbọ atọ nke n
   - Agaghị ebugharị id (`provider/model`) prefixed na onye na-eweta ọzọ.
 
 Steeti sekit bụ `closed`, `open`, na `half_open`. A cooldown na-ahazi ihe nyocha nwere oke; nyocha nke na-aga nke ọma na-emechi sekit ma nyocha dara ada meghee ya.
+
+Ọdịda nke onye na-eweta na-agbaba n'ime ọnụ ụzọ ámá. Hụ [Mgbe OmniRoute n'onwe ya enweghị ike iru](architecture/RESILIENCE_GUIDE.md#when-omniroute-itself-is-unreachable) maka omume ndị ahịa n'oge ọpụpụ ọnụ ụzọ.

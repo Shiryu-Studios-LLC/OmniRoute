@@ -14,10 +14,12 @@ Numatytoji kelių paslaugų teikėjų politika leidžia iki trijų tiekėjų ban
 
 - **Kombinacijos** pereiti tarp savo taikinių pagal savo kombinacijos strategiją ir nustatymus.
 - **Pliko modelio ID** (be `provider/` priešdėlio), kurį aptarnauja keli aktyvūs teikėjai, be to tikslaus pavadinimo derinio, pirmiausia siunčiamas teikėjo išvadų pasirinkimams. Jei šis bandymas nepavyksta taip, kad politika nepavyksta, ta pati užklausa siunčiama kitam aktyviam teikėjui, aptarnaujančiam ID. Atsakyme pateikiamas `x-omniroute-fallback-attempts` kuriame nurodomas teikėjų, išbandytų anksčiau nei atsakęs, skaičius.
-  - Kiekvienas pakaitinis narys yra įgaliotas tiksliai taip, lyg jį būtų pasirinkusi išvada. Tikslas, kurį API raktas blokuoja arba nepripažįsta, praleidžiamas be skambučio prieš srautą, o klientas gauna tikrąją klaidą prieš srautą, o ne taikinio, kurio jis niekada neįvardijo, politikos atmetimą.
+  - Kiekvienas pakaitinis narys yra įgaliotas tiksliai taip, lyg jį būtų pasirinkusi išvada. Taikinys, kurį API raktas blokuoja arba nepripažįsta, praleidžiamas be skambučio prieš srautą, o klientas gauna tikrąją klaidą, o ne taikinio, kurio jis niekada neįvardijo, politikos atmetimą.
   - Tik nesėkmingas atsakymas juda toliau: niekas nepasibaigia po pirmojo srautinio baito.
   - Avarinis atsarginio modelio keitimas taikomas tik tada, kai nepavyksta kiekvienam pageidaujamo modelio teikėjui.
   - Prie ryšio prisegta užklausa (`x-omniroute-connection`) lieka joje.
   - Priešdėlis ID (`provider/model`) niekada neperadresuojamas kitam teikėjui.
 
 Grandinės būsenos yra `closed`, `open` ir `half_open`. Atvėsinimas suplanuoja ribotą zondą; sėkmingas zondas uždaro grandinę, o nesėkmingas zondas vėl ją atidaro.
+
+Teikėjo perjungimas veikia šliuzo viduje. Žr. [Kai pats OmniRoute yra nepasiekiamas](architecture/RESILIENCE_GUIDE.md#when-omniroute-itself-is-unreachable) kliento elgesiui šliuzo gedimo metu.

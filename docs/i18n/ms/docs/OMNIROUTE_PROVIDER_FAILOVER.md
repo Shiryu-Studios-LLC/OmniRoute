@@ -13,7 +13,7 @@ Dasar rentas pembekal lalai membenarkan sehingga tiga percubaan penyedia, mencub
 ## Di mana ia terpakai
 
 - **Kombo** gagal di antara sasaran mereka mengikut strategi dan tetapan kombo itu sendiri.
-- **Id model kosong** (tiada awalan `provider/` ) yang disediakan oleh beberapa penyedia aktif, tanpa kombo nama tepat itu, mula-mula dihantar kepada pilihan inferens penyedia. Jika percubaan itu gagal dengan cara dasar gagal diteruskan, permintaan yang sama dihantar kepada penyedia aktif seterusnya yang menyediakan id. Tanggapan membawa `x-omniroute-fallback-attempts` dengan bilangan penyedia cuba sebelum yang menjawab.
+- **Id model kosong** (tiada awalan `provider/` ) yang dihidangkan oleh beberapa penyedia aktif, tanpa kombo nama tepat itu, mula-mula dihantar kepada pilihan inferens pembekal. Jika percubaan itu gagal dengan cara dasar gagal diteruskan, permintaan yang sama dihantar kepada penyedia aktif seterusnya yang menyediakan id. Tanggapan membawa `x-omniroute-fallback-attempts` dengan bilangan penyedia cuba sebelum yang menjawab.
   - Setiap ganti diberi kuasa tepat seolah-olah inferens telah memilihnya. Sasaran yang disekat atau tidak diakui oleh kunci API dilangkau tanpa panggilan huluan, dan pelanggan mendapat ralat huluan sebenar, bukan penolakan dasar untuk sasaran yang tidak dinamakannya.
   - Hanya respons yang gagal diteruskan: tiada yang gagal selepas bait pertama yang distrim.
   - Pertukaran model sandaran kecemasan hanya digunakan selepas setiap pembekal model yang diminta telah gagal.
@@ -21,3 +21,5 @@ Dasar rentas pembekal lalai membenarkan sehingga tiga percubaan penyedia, mencub
   - Id awalan (`provider/model`) tidak sekali-kali dihalakan semula ke pembekal lain.
 
 Keadaan litar ialah `closed`, `open` dan `half_open`. Cooldown menjadualkan probe terhad; probe yang berjaya menutup litar dan probe yang gagal membukanya semula.
+
+Failover pembekal berjalan di dalam gerbang. Lihat [Apabila OmniRoute sendiri tidak dapat dihubungi](architecture/RESILIENCE_GUIDE.md#when-omniroute-itself-is-unreachable) untuk tingkah laku pelanggan semasa gangguan pintu masuk.

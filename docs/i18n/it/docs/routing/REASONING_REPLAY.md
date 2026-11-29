@@ -4,7 +4,7 @@
 
 ---
 
-> **Fonte della verità:** `src/lib/db/reasoningCache.ts`, `open-sse/services/reasoningCache.ts`** Ultimo aggiornamento:** 2026-06-28 — v3.8.40
+> **Fonte della verità:** `src/lib/db/reasoningCache.ts`, `open-sse/services/reasoningCache.ts`
 
 OmniRoute cattura l'assistente `reasoning_content` prodotto dai modelli in modalità pensiero e lo riproduce in modo trasparente su richieste multi-turn quando il provider upstream lo richiede. Ciò elimina gli errori HTTP 400 che i provider rigorosi sollevano quando nella cronologia delle conversazioni di un cliente manca il ragionamento del turno precedente.
 
@@ -40,7 +40,7 @@ La cattura avviene in `open-sse/handlers/chatCore.ts` (due siti, nei due siti di
 
 Le voci delle chiamate allo strumento vengono archiviate in `buildToolCallCacheKey()`, un digest dell'ambito della richiesta e dell'ID di chiamata dello strumento, quindi lo stesso ID utilizzato da un'altra chiave o sessione API non seleziona la voce. L'ambito deriva da `buildReasoningCacheScope()`: l'id della chiave API, più la chiave di sessione quando la richiesta ne ha una. La colonna `tool_call_id` e il dashboard mostrano quindi questo digest per quelle voci.
 
-I turni dell'assistente semplici (non richiamati dallo strumento) sono codificati in modo diverso: `buildAssistantMessageCacheKey()` digerisce l'ambito della sessione più la trascrizione in formato OpenAI normalizzata fino a quel turno, perché DeepSeek richiede il ragionamento di _ogni_ turno precedente una volta che `tools` è presente. Per le destinazioni API di risposta (ad esempio `opencode-go/deepseek-v4-flash`, instradato a `/responses`) il corpo upstream trasporta `input`, non `messages`, quindi `translateRequest()` (`open-sse/translator/index.ts`) riporta la trascrizione pivot che ha digerito tramite un'opzione di callback e i siti di acquisizione digeriscono quella stessa trascrizione. Il passaggio di riproduzione delle risposte viene eseguito sul pivot OpenAI per ogni formato di origine, quindi vengono riprodotti anche i client messaggi Anthropic (Claude → OpenAI → Responses).
+I turni dell'assistente semplici (non richiamati dallo strumento) sono codificati in modo diverso: `buildAssistantMessageCacheKey()` digerisce l'ambito della sessione più la trascrizione in formato OpenAI normalizzata fino a quel turno, perché DeepSeek richiede il ragionamento di _ogni_ turno precedente una volta che `tools` è presente. Per le destinazioni API di risposta (ad esempio `opencode-go/deepseek-v4-flash`, instradato a `/responses`) il corpo upstream trasporta `input`, non `messages`, quindi `translateRequest()` (`open-sse/translator/index.ts`) riporta la trascrizione pivot che ha digerito tramite un'opzione di callback e i siti di acquisizione digeriscono quella stessa trascrizione. Il passaggio di riproduzione delle risposte viene eseguito sul pivot OpenAI per ogni formato di origine, quindi vengono riprodotti anche i client Anthropic Messages (Claude → OpenAI → Responses).
 
 ## Archiviazione — Memoria ibrida + SQLite
 

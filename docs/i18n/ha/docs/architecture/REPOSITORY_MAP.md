@@ -4,9 +4,9 @@
 
 ---
 
-> **Abin da ke rayuwa a inda: kowane babban fayil na babban matakin sa ido da tushen fayil, tare da manufar layi ɗaya.** An sabunta ta ƙarshe: 2026-11-13 (OmniRoute v3.8.54)
+> **Abin da ke rayuwa a inda: kowane babban fayil na babban matakin sa ido da tushen fayil, tare da manufar layi ɗaya.**
 >
-> Yi amfani da wannan taswirar don nemo hanyarku a kusa da codebase, sannan ku bi hanyoyin haɗin kai zuwa takaddun kwazo. An auna kididdigar fayil da `git ls-files` a ranar da ke sama. Suna canzawa tare da kusan kowane saki, don haka ɗaukar su azaman umarni na girma.
+> Yi amfani da wannan taswirar don nemo hanyarku a kusa da codebase, sannan ku bi hanyoyin haɗin kai zuwa takaddun kwazo. Lissafin fayil ya fito daga `git ls-files` kuma yana canzawa tare da kusan kowane saki. Ɗauke su azaman umarni na girma.
 
 ## Itace babba
 
@@ -36,7 +36,7 @@ OmniRoute/
 └── (root files — see below)
 ```
 
-Hanyoyi na gida, da aka ƙirƙira ko masu zaman kansu (duk waɗanda ba a san su ba, ba a taɓa yin su ba, ba a fayyace su ba):
+Hanyoyi na gida, ƙirƙira ko masu zaman kansu (duk waɗanda ba a san su ba, ba a taɓa yin su ba, ba a fayyace su ba):
 
 ```
 node_modules/            # npm dependencies

@@ -4,12 +4,9 @@
 
 ---
 
-> **Ostatnia aktualizacja:** 2026-08-28 — v3.8.51
-> Usprawniony proces wydawania, który wykorzystuje umiejętności Claude Code do automatyzacji.
+> Usprawniony przepływ wersji, który wykorzystuje umiejętności Claude Code do automatyzacji.
 >
-> **Utrzymuj kolejkę/gałąź w stanie green między wydaniami:** zobacz [RELEASE_GREEN.md](./RELEASE_GREEN.md)
-> (rodzina `/green-prs` + `npm run check:release-green` + `/babysit` + zadanie nocne). Okresowe uruchamianie
-> tego procesu — a zwłaszcza **przed** wykonaniem tej listy kontrolnej — sprawia, że PR wydania rozpoczyna się w stanie green.
+> **Utrzymuj zielone queue/branch pomiędzy wydaniami:** zobacz [RELEASE_GREEN.md](./RELEASE_GREEN.md) (rodzina `/green-prs` + `npm run check:release-green` + `/babysit` + co noc). Uruchamianie tego okresowo —, a zwłaszcza** zanim** ta lista kontrolna — sprawia, że wydanie PR zaczyna się na zielono.
 
 ## TL;DR
 
@@ -58,9 +55,11 @@ Przepływ pracy npm-publish nie publikuje już bezpośrednio: uruchamia spakowan
 
 **Podręcznik z uszkodzonymi artefaktami (bez zmian):** `npm deprecate omniroute@<bad> "<reason> — use <fixed>"` jako odruch domyślny (minuty, odwracalne); `npm unpublish` tylko w oknie 72h/no-dependents i nigdy jako pierwszy ruch. Docker: nigdy nie przepisuj znacznika wersji. Wycofanie zmian — powoduje przekierowanie `latest` do ostatniego dobrego skrótu.
 
-**Docker Hub `latest` (wymagane przy każdej stabilnej publikacji SemVer ):** przepływ pracy `docker-publish` musi zostać oznaczony** Zarówno** `X.Y.Z` i, gdy `should-promote-latest.sh` się zgadza, jest to najwyższa stabilna SemVer, `:latest` z** to samo podsumowanie** . Po zadaniu: Hub `latest` Digest jest równy nowemu podsumowaniu SemVer i przeniesieniu `last_updated`. Nie zostawiaj `:latest` w starszej kompilacji, podczas gdy informacje o wydaniu mówią o poprawkach, które istnieją tylko w git. Tworzenie przewodników Szybki Start użyj `:latest`; GitOps powinien nadal przypinać `X.Y.Z`. Zobacz [kanały wydania Docker](../guides/DOCKER_GUIDE.md#release-channels) i #10317.
+**Docker Hub `latest` (wymagane przy każdej stabilnej publikacji SemVer ):** przepływ pracy `docker-publish` musi zostać oznaczony** Zarówno** `X.Y.Z` i, gdy `should-promote-latest.sh` się zgadza, jest to najwyższa stabilna SemVer, `:latest` z** to samo podsumowanie** . Po zadaniu: Hub `latest` Digest jest równy nowemu podsumowaniu SemVer i przeniesieniu `last_updated`. Nie zostawiaj `:latest` na starszej kompilacji, podczas gdy informacje o wydaniu mówią o poprawkach, które istnieją tylko w git. Tworzenie przewodników Szybki start za pomocą `:latest`; GitOps powinien nadal przypinać `X.Y.Z`. Zobacz [kanały wydania Docker](../guides/DOCKER_GUIDE.md#release-channels) i #10317.
 
-**Repozytorium organizacji Docker Hub (`cheaperinference/omniroute`):** Docker Hub nie może przenosić repozytorium pomiędzy przestrzeniami nazw, więc `diegosouzapw/omniroute` przechowuje swoją historię ściągania i każde wydanie, a zadanie `mirror-org-dockerhub` `docker-publish` kopiuje każdą wydaną wersję (i `:latest` gdy jest promowana) z `ghcr.io/cheaper-inference/omniroute` do repozytorium organizacji. Potrzebuje sekretów `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; bez nich zadanie pozostaje zielone z ostrzeżeniem „Docker Hub org Mirror pominięto”, a inne rejestry są publikowane normalnie. Aby później opublikować tam wydaną wersję, uruchom** Akcje → Odbicie lustrzane obrazu Docker do przepływu pracy Docker Hub org → Uruchom** z `version=X.Y.Z` (i `promote_latest` dla najwyższej stabilnej wersji): kopiuje istniejące obrazy, bez przebudowy.
+**Repozytorium organizacji Docker Hub (`cheaperinference/omniroute`):** Docker Hub nie może przenosić repozytorium pomiędzy przestrzeniami nazw, więc `diegosouzapw/omniroute` przechowuje swoją historię ściągania i każde wydanie, a zadanie `mirror-org-dockerhub` `docker-publish` kopiuje każdą wydaną wersję (i `:latest` gdy jest promowana) z `ghcr.io/cheaper-inference/omniroute` do repozytorium organizacji. Potrzebuje sekretów `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; bez nich zadanie pozostaje zielone z ostrzeżeniem „Docker Hub org Mirror pominięto”, a inne rejestry są publikowane normalnie. Aby później opublikować tam wydaną wersję, uruchom** Akcje → Odbij obraz Docker do przepływu pracy Docker Hub org → Uruchom** z `version=X.Y.Z` (i `promote_latest` dla najwyższej stabilnej wersji): kopiuje istniejące obrazy, bez przebudowy. Przegląd centrum Docker tego repozytorium jest ustawiany ręcznie: API, który go edytuje, odrzuca tokeny dostępu organizacji.
+
+Ten sam przepływ pracy kopiuje również każdą wersję do starszego pakietu GHCR `ghcr.io/diegosouzapw/omniroute` do 30.06.2027 r., więc instalacje nadal do niego przypięte są aktualizowane; jego indeks zawiera opis „przeniesiony do `ghcr.io/cheaper-inference/omniroute`”. Potrzebuje sekretu `GHCR_LEGACY_TOKEN` (klasyczny osobisty token dostępu `diegosouzapw` z `write:packages`); bez tego zadanie zostanie pominięte i wyświetli się ostrzeżenie „Pominięto starszą wersję lustrzaną GHCR ”.
 
 ## Szybka ścieżka poprawek awaryjnych (etykieta `hotfix`)
 
@@ -110,7 +109,7 @@ E2E, bez żadnej etykiety.
 - [ ] `npm run lint` — 0 błędów (ostrzeżenia już istnieją)
 - [ ] `npm run typecheck:core` — czyste
 - [ ] `npm run typecheck:noimplicit:core` — czysty (ścisły)
-- [ ] `npm run check:cycles:ratchet` — w zamrożonym suficie `metrics.cycles` (gołe `check:cycles` wychodzi 1 w dowolnym cyklu, #15281)
+- [ ] `npm run check:cycles:ratchet` — w zamarzniętym suficie `metrics.cycles` (gołe `check:cycles` wychodzi 1 w dowolnym cyklu, #15281)
 - [ ] `npm run check:any-budget:t11` — w ramach budżetu
 - [ ] `npm run check:route-validation:t06` — czyste
 - [ ] `npm run check:node-runtime` — obsługiwany poziom środowiska wykonawczego met (`>=22.22.2 <23`, `>=24.0.0 <27`, per `SUPPORTED_NODE_RANGE` w `src/shared/utils/nodeRuntimeSupport.ts`; wyrównane z `package.json` `engines`)
@@ -151,7 +150,7 @@ Najważniejsze zmiany: dodaj stopkę `BREAKING CHANGE:` lub `!` po zakresie (np.
 ### Dokumentacja
 
 - [ ] `npm run check:docs-sync` przechodzi (automatycznie uruchamiane przed zatwierdzeniem)
-- [ ] `npm run check:docs-all` passs (parasol: docs-sync + docs-counts + env-doc-sync + deprecated-versions + doc-links)
+- [ ] `npm run check:docs-all` przechodzi. Jego doradcze `check:deprecated-versions` oznacza wersje wyraźnie przypisane do OmniRoute (3.6.x i wcześniejsze) i ignoruje daty.
 - [ ] `npm run check:env-doc-sync` wychodzi 0 — kod ↔ `.env.example` ↔ `docs/reference/ENVIRONMENT.md` env kontrakt jest nienaruszony
 - [ ] `npm run check:doc-links` wychodzi 0 — brak zepsutych wewnętrznych odniesień do przecen po restrukturyzacji
 - [ ] `docs/architecture/ARCHITECTURE.md` sprawdzone pod kątem storage/runtime drift
@@ -168,7 +167,7 @@ Najważniejsze zmiany: dodaj stopkę `BREAKING CHANGE:` lub `!` po zakresie (np.
 - [ ] `npm run i18n:check-ui-coverage` wychodzi z 0 — w każdej lokalizacji UI na poziomie lub powyżej poziomu pokrycia 80%.
 - [ ] `npm run i18n:sync-ui:dry` zgłasza 0 brakujących kluczy we wszystkich 66 docelowych lokalizacjach (każde ustawienia regionalne z wyjątkiem źródła `en` )
 - [ ] Jeśli dokumenty źródłowe w języku angielskim uległy zmianie, uruchom `npm run i18n:run` (wymaga `OMNIROUTE_TRANSLATION_API_KEY` w `.env`) przed oznaczeniem
-- [ ] Wkład w tłumaczenia może zostać przełożony na następne wydanie, jeśli jest niewielki (utwór w CHANGELOG)
+- [ ] Wkłady w tłumaczenia można przełożyć na następne wydanie, jeśli są mniejsze (utwór w CHANGELOG)
 
 ### Migracje baz danych
 
@@ -211,7 +210,7 @@ Repozytorium wykorzystuje trzy różne katalogi wyjściowe — nigdy nie mieszaj
 | `.build/`  | Zbuduj produkty pośrednie — `next build` wyjście (`distDir`)            | Nie (gitignored) |
 | `dist/`    | Możliwość wysyłki pakietu npm — zmontowanego przez `assembleStandalone` | Nie (gitignored) |
 
-> **Uwaga operatora:** zdalny katalog obrazu VPS pozostaje `/usr/lib/node_modules/omniroute/app/`. Tylko** w repozytorium** Przeniesiono dane wyjściowe kompilacji (`app/` → `dist/`). Wdrożenie umiejętności rsync zawartość `dist/` do zdalnego katalogu `app/` — nie wymaga zmian ścieżki VPS.
+> **Uwaga operatora:** zdalny katalog obrazu VPS pozostaje `/usr/lib/node_modules/omniroute/app/`. Tylko** w repozytorium** Przeniesiono dane wyjściowe kompilacji (`app/` → `dist/`). Wdrożenie umiejętności rsync zawartość `dist/` do zdalnego katalogu `app/` — nie wymaga zmiany ścieżki VPS.
 
 **Przepływ pojedynczej kompilacji:**
 
@@ -230,7 +229,7 @@ Wykonaj NOT uruchom `npm run build` a następnie oddzielny `npm run build:cli`, 
 - [ ] `npm run build:release` się powiedzie i `dist/BUILD_SHA` == `git rev-parse --short HEAD`
 - [ ] `npm run check:pack-artifact` clean — no `app.__qa_backup`, `scripts/scratch`, `package-lock.json` lub inne lokalne pozostałości
 - [ ] `dist/server.js` istnieje po kompilacji
-- [ ] Opcjonalne lokalne dymienie środowiska wykonawczego: `npm run dev:candidate -- validate` po tym, `npm run dev:candidate -- build` uruchamia spakowane archiwum tar na izolowanym `DATA_DIR` i sprawdza `/api/health` + `/v1/models` (zobacz [Złotą ścieżkę wkładu](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
+- [ ] Opcjonalne lokalne dymienie środowiska uruchomieniowego: `npm run dev:candidate -- validate` po tym, `npm run dev:candidate -- build` uruchamia spakowane archiwum tar na izolowanym `DATA_DIR` i sprawdza `/api/health` + `/v1/models` (patrz [Wkład Złota Ścieżka](CONTRIBUTION_GOLDEN_PATH.md#local-candidate-loop) )
 
 ### Tagowanie i zwalnianie
 
@@ -266,7 +265,7 @@ Wdróż umiejętności, używając lekkiego przepływu rsync — no `npm pack`, 
 
 - [ ] Uruchom `/capture-release-evidences-cc` (umiejętność kodowania Claude )
   - Przechwytuje WebP screenshots/recordings nowych funkcji
-  - Załączany do informacji o wydaniu/poście na blogu
+  - Załączany do informacji o wersji/poście na blogu
 - [ ] Zaktualizuj dyskusje GitHub / Discord z ogłoszeniem o wydaniu
 - [ ] Otwórz kamień milowy dla następnej wersji
 - [ ] Jeśli jest to krytyczne: przypnij dyskusję lub opublikuj post w `news.json`, aby wyświetlić baner w aplikacji
@@ -366,7 +365,7 @@ npm run release:dry-run-lts-cut                       # the real cut: 3.9.0 from
 npm run release:dry-run-lts-cut -- --from <3.9.0-tip> # pin the source commit
 ```
 
-`scripts/release/dry-run-lts-cut.mjs` nic nie wykonuje: czyta git i `gh` i wypisuje całą sekwencję warunków wstępnych — (źródło rozwiązane, repozytorium źródłowe ma pełną historię — płytki klon nie może wypchnąć `stable/v3`, strona odbierająca odrzuca pakiet u pierwszego przeszczepionego rodzica, więc wycięto z pełnego klonu lub `git fetch --unshallow origin` pierwszy — istnieje poprzedni tag, `package.json` jest wersją docelową, problem `release-freeze` jest otwarty, nie ma otwartego problemu `Release branch not green` w istniejącej wersji gałąź — gałąź, która nie istnieje, zgłasza `?` nieznany, nigdy zielona — omni-queue ląduje na wydaniu PRs (G11: `config/merge-queue/config.json` valid, jego `bases` zarządza gałęzią wydania, `mode` `live`, jego etykieta istnieje), zestaw reguł `release/*` nadal blokuje usuwanie i wymuszanie wypychania, a `stable/v3` i `develop` jeszcze nie istnieją), dwa kroki rozgałęzienia, które wyzwalają uśpiony przepływ pracy i warunki `if:` stają się prawdziwe (i które pozostają bramkowane przez zmienną repozytorium lub przypięte do repozytorium kanonicznego), oczekiwane znaczniki dist (`latest` → 3.9.0, `next` i `nightly` puste) i wycofanie. Wyjdź `0` = `RESULT: READY`, `1` = warunek wstępny blokowania nie powiódł się (`✗`), `2` = błąd użycia. `--advisory <id,...>` zmienia kontrolę na ostrzeżenie (`!`) bez ukrywania tego.
+`scripts/release/dry-run-lts-cut.mjs` nic nie wykonuje: czyta git i `gh` i wypisuje całą sekwencję warunków wstępnych — (źródło rozwiązane, repozytorium źródłowe ma pełną historię — płytki klon nie może wypchnąć `stable/v3`, strona odbierająca odrzuca pakiet u pierwszego przeszczepionego rodzica, więc wycięto z pełnego klonu lub `git fetch --unshallow origin` pierwszy — istnieje poprzedni tag, `package.json` jest wersją docelową, problem `release-freeze` jest otwarty, nie ma otwartego problemu `Release branch not green` w istniejącej wersji gałąź — gałąź, która nie istnieje, raporty `?` nieznane, nigdy zielona — omni-queue ląduje na wydaniu PRs (G11: `config/merge-queue/config.json` valid, jego `bases` zarządza gałęzią wydania, `mode` `live`, jego etykieta istnieje), zestaw reguł `release/*` nadal blokuje usuwanie i wymuszanie wypychania, a `stable/v3` i `develop` jeszcze nie istnieją), dwa kroki rozgałęzienia, które wyzwalają uśpiony przepływ pracy i warunki `if:` stają się prawdziwe (i które pozostają bramkowane przez zmienną repozytorium lub przypięte do repozytorium kanonicznego), oczekiwane znaczniki dist (`latest` → 3.9.0, `next` i `nightly` puste) i wycofanie. Wyjdź `0` = `RESULT: READY`, `1` = warunek wstępny blokowania nie powiódł się (`✗`), `2` = błąd użycia. `--advisory <id,...>` zmienia kontrolę na ostrzeżenie (`!`) bez ukrywania tego.
 
 Przeprowadź próbę próbną prawdziwego cięcia, gdy zamrożenie wersji 3.9.0 jest nadal otwarte. — gałęzie zostaną utworzone po znaczniku i zanim faza 12c zniesie zamrożenie.
 
@@ -399,7 +398,7 @@ Zatwierdzenie podbicia programistycznego jest zbudowane za pomocą git hydraulic
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 

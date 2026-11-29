@@ -21,3 +21,5 @@
   - ቅድመ ቅጥያ መታወቂያ (`provider/model`) በጭራሽ ወደ ሌላ አቅራቢ አይዛወርም።
 
 የወረዳ ግዛቶች `closed`፣ `open` እና `half_open` ናቸው። አንድ ማቀዝቀዣ የታሰሩ መጠይቅን መርሐግብር; የተሳካ መጠይቅ ወረዳውን ይዘጋዋል እና ያልተሳካለት ምርመራ እንደገና ይከፍታል.
+
+የአቅራቢው አለመሳካቱ በመግቢያው ውስጥ ይሮጣል። በመግቢያው መውጫ ጊዜ [OmniRoute እራሱ ለደንበኛው ባህሪ የማይደረስበትን ጊዜ](architecture/RESILIENCE_GUIDE.md#when-omniroute-itself-is-unreachable) ይመልከቱ።

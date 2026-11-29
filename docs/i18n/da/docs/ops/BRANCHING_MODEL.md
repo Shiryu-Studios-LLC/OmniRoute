@@ -48,7 +48,7 @@ Når en udgivelse bliver afstemt, åbnes et markørproblem mærket `release-free
 Tjek for en åben frysning, før du antager, at den gren, du ønsker, kan flettes:
 
 ```bash
-gh issue list --repo diegosouzapw/OmniRoute --label release-freeze --state open
+gh issue list --repo cheaper-inference/OmniRoute --label release-freeze --state open
 ```
 
 Merge mekanik (ejer `queue` label → Mergify) er dokumenteret i [MERGE_TRAIN.md](./MERGE_TRAIN.md).

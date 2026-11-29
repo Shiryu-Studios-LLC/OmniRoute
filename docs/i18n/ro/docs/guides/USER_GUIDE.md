@@ -246,33 +246,41 @@ Models: kr/claude-sonnet-4.5, kr/claude-haiku-4.5
 
 ---
 
-## 🎨 Combinații
+## 🎨 Combo
 
-Poți reordona cardurile combinațiilor direct în **Panou de control → Combinații**, trăgând mânerul de pe fiecare card. Ordinea este stocată în SQLite și restaurată la reîncărcare.
+Puteți reordona cardurile combo direct în** Combo de bord →** trăgând mânerul de pe fiecare card. Comanda este stocată în SQLite și restaurată la reîncărcare.
 
-### Exemplul 1: Maximizarea abonamentului → Rezervă ieftină
+### Găsiți un furnizor, un model sau un cont
 
-```
-Panou de control → Combinații → Creează una nouă
+În Creare sau Editare Combo, selectorul pas cu pas al Furnizorului, Modelului, Contului și referințelor combinate includ un câmp de căutare local. Căutați după un nume afișat, un identificator, un alias de furnizor sau o sursă de model, apoi faceți clic pe un rezultat sau utilizați tastele săgeți și Enter. Mai mulți termeni de căutare trebuie să se potrivească. Ștergerea căutării sau apăsarea Escape lasă valoarea selectată neschimbată.
 
-Nume: premium-coding
-Modele:
-  1. cc/claude-opus-4-7 (Abonament principal)
-  2. glm/glm-4.7 (Rezervă ieftină, $0.6/1M)
-  3. minimax/MiniMax-M2.7 (Alternativă de ultimă instanță cu cel mai mic cost, $0.3/1M)
+Alegerea automată a contului rămâne vizibilă în timpul căutării. Lista sa opțională de restricții de cont are un filtru separat: conturile selectate în afara rezultatelor vizibile rămân selectate, iar numărul le include. Fragmentele de e-mail ascunse nu pot fi căutate când confidențialitatea e-mailului este activată. Adăugați pasul și salvați combo-ul ca de obicei; tastarea unei interogări nu salvează sau testează nimic.
 
-Utilizare în CLI: premium-coding
-```
+Aceeași căutare locală este disponibilă pentru modelele de testare a conexiunii, modelele implicite și alias personalizate CLI și opțiunile proxy salvate. Acțiunile existente de salvare, aplicare și testare rămân separate.
 
-### Exemplul 2: Numai opțiuni gratuite (cost zero)
+### Exemplul 1: Maximizați abonamentul → Backup ieftin
 
 ```
-Nume: free-combo
-Modele:
-  1. if/kimi-k2.7-code (acces gratuit conform informațiilor afișate; se pot aplica limitele furnizorului)
-  2. kr/qwen3-coder-next (alternativă gratuită Kiro)
+Dashboard → Combos → Create New
 
-Cost: afișat în prezent ca $0; termenii și disponibilitatea se pot modifica
+Name: premium-coding
+Models:
+  1. cc/claude-opus-4-7 (Subscription primary)
+  2. glm/glm-4.7 (Cheap backup, $0.6/1M)
+  3. minimax/MiniMax-M2.7 (Cheapest fallback, $0.3/1M)
+
+Use in CLI: premium-coding
+```
+
+### Exemplul 2: Numai gratuit (cost zero)
+
+```
+Name: free-combo
+Models:
+  1. if/kimi-k2.7-code (listed free access; provider limits may apply)
+  2. kr/qwen3-coder-next (Kiro free fallback)
+
+Cost: currently listed as $0; terms and availability may change
 ```
 
 ---
@@ -432,7 +440,7 @@ Când nu mai aveți nevoie OmniRoute, vă oferim două scripturi rapide pentru o
 ### VPS Implementare
 
 ```bash
-git clone https://github.com/diegosouzapw/OmniRoute.git
+git clone https://github.com/cheaper-inference/OmniRoute.git
 cd OmniRoute && npm install && npm run build
 
 export JWT_SECRET="your-secure-secret-change-this"
@@ -514,8 +522,8 @@ depends="openssl"
 short_desc="Universal AI gateway with smart routing for multiple LLM providers"
 maintainer="zenobit <zenobit@disroot.org>"
 license="MIT"
-homepage="https://github.com/diegosouzapw/OmniRoute"
-distfiles="https://github.com/diegosouzapw/OmniRoute/archive/refs/tags/v${version}.tar.gz"
+homepage="https://github.com/cheaper-inference/OmniRoute"
+distfiles="https://github.com/cheaper-inference/OmniRoute/archive/refs/tags/v${version}.tar.gz"
 checksum=009400afee90a9f32599d8fe734145cfd84098140b7287990183dde45ae2245b
 system_accounts="_omniroute"
 omniroute_homedir="/var/lib/omniroute"
@@ -599,28 +607,28 @@ post_install() {
 
 ### Variabile de mediu
 
-| Variabilă                               | Implicit                 | Descriere                                                                                                                                                                          |
-| --------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `JWT_SECRET`                            | _(generat automat)_      | JWT semnare secret — generat automat la prima rulare și a persistat în `server.env`; setați-l în mod explicit când directorul de date este efemer                                  |
-| `INITIAL_PASSWORD`                      | _(dezactivat)_           | Prima parolă de conectare. Instalările npm/source încep cu `CHANGEME`: înlocuiți-l. Dezactivat: expert de onboarding                                                               |
-| `DATA_DIR`                              | `~/.omniroute`           | Director de date (db, utilizare, jurnale)                                                                                                                                          |
-| `PORT`                                  | cadru implicit           | Port de serviciu (`20128` în exemple)                                                                                                                                              |
-| `HOSTNAME`                              | cadru implicit           | Leagă gazdă (Docker este implicit la `0.0.0.0`)                                                                                                                                    |
-| `NODE_ENV`                              | implicit de rulare       | Setați `production` pentru implementare                                                                                                                                            |
-| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20128` | Baza publică URL a apărut pe tabloul de bord și a fost expusă serverului (înlocuiește vechiul `BASE_URL`)                                                                          |
-| `NEXT_PUBLIC_CLOUD_URL`                 | `https://omniroute.dev`  | URL de bază pentru punctul final de sincronizare în cloud (înlocuiește vechiul `CLOUD_URL`)                                                                                        |
-| `API_KEY_SECRET`                        | _(generat automat)_      | secret HMAC pentru cheile API generate — generat automat la prima rulare și persistat la `server.env`                                                                              |
-| `REQUIRE_API_KEY`                       | `false`                  | Aplicați cheia Bearer API pe `/v1/*`                                                                                                                                               |
-| `ALLOW_API_KEY_REVEAL`                  | `false`                  | Permiteți utilizatorilor de tablou de bord autentificați să dezvăluie valorile cheilor API stocate complete, la cerere                                                             |
-| `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES` | `70`                     | cadență de reîmprospătare la nivelul serverului pentru datele din cache ale Limitelor furnizorului; butoanele de reîmprospătare UI declanșează în continuare sincronizarea manuală |
-| `DISABLE_SQLITE_AUTO_BACKUP`            | `false`                  | Dezactivați instantaneele automate SQLite înainte de writes/import/restore; backup-urile manuale încă funcționează                                                                 |
-| `APP_LOG_TO_FILE`                       | `true`                   | Activează înregistrarea aplicației și a jurnalului de audit pe disc                                                                                                                |
-| `AUTH_COOKIE_SECURE`                    | `false`                  | Forțați cookie-ul de autentificare `Secure` (în spatele proxy-ului invers HTTPS )                                                                                                  |
-| `CLOUDFLARED_BIN`                       | neasezat                 | Utilizați un binar `cloudflared` existent în loc de descărcare gestionată                                                                                                          |
-| `CLOUDFLARED_PROTOCOL`                  | `http2`                  | Transport pentru tuneluri rapide gestionate (`http2`, `quic` sau `auto`)                                                                                                           |
-| `OMNIROUTE_MEMORY_MB`                   | `512`                    | limita heap Node.js în MB                                                                                                                                                          |
-| `PROMPT_CACHE_MAX_SIZE`                 | `50`                     | Numărul maxim de intrări în cache prompte                                                                                                                                          |
-| `SEMANTIC_CACHE_MAX_SIZE`               | `100`                    | Numărul maxim de intrări semantice în cache                                                                                                                                        |
+| Variabilă                               | Implicit                 | Descriere                                                                                                                                                                        |
+| --------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `JWT_SECRET`                            | _(generat automat)_      | JWT semnare secret — generat automat la prima rulare și a persistat în `server.env`; setați-l în mod explicit când directorul de date este efemer                                |
+| `INITIAL_PASSWORD`                      | _(dezactivat)_           | Prima parolă de conectare. Instalările npm/source încep cu `CHANGEME`: înlocuiți-l. Dezactivat: expert de onboarding                                                             |
+| `DATA_DIR`                              | `~/.omniroute`           | Director de date (db, utilizare, jurnale)                                                                                                                                        |
+| `PORT`                                  | cadru implicit           | Port de serviciu (`20128` în exemple)                                                                                                                                            |
+| `HOSTNAME`                              | cadru implicit           | Leagă gazdă (Docker este implicit la `0.0.0.0`)                                                                                                                                  |
+| `NODE_ENV`                              | implicit de rulare       | Setați `production` pentru implementare                                                                                                                                          |
+| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20128` | Baza publică URL a apărut pe tabloul de bord și a fost expusă serverului (înlocuiește vechiul `BASE_URL`)                                                                        |
+| `NEXT_PUBLIC_CLOUD_URL`                 | `https://omniroute.dev`  | URL de bază pentru punctul final de sincronizare în cloud (înlocuiește `CLOUD_URL` vechi)                                                                                        |
+| `API_KEY_SECRET`                        | _(generat automat)_      | secret HMAC pentru cheile API generate — generat automat la prima rulare și persistat la `server.env`                                                                            |
+| `REQUIRE_API_KEY`                       | `false`                  | Aplicați cheia Bearer API pe `/v1/*`                                                                                                                                             |
+| `ALLOW_API_KEY_REVEAL`                  | `false`                  | Permiteți utilizatorilor autentificați de tablou de bord să dezvăluie la cerere valorile cheilor API stocate complete                                                            |
+| `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES` | `70`                     | cadență de reîmprospătare pe partea de server pentru datele din cache ale Limitelor furnizorului; butoanele de reîmprospătare UI declanșează în continuare sincronizarea manuală |
+| `DISABLE_SQLITE_AUTO_BACKUP`            | `false`                  | Dezactivați instantaneele automate SQLite înainte de writes/import/restore; backup-urile manuale încă funcționează                                                               |
+| `APP_LOG_TO_FILE`                       | `true`                   | Activează înregistrarea aplicației și a jurnalului de audit pe disc                                                                                                              |
+| `AUTH_COOKIE_SECURE`                    | `false`                  | Forțați cookie-ul de autentificare `Secure` (în spatele proxy-ului invers HTTPS )                                                                                                |
+| `CLOUDFLARED_BIN`                       | neasezat                 | Utilizați un binar `cloudflared` existent în loc de descărcare gestionată                                                                                                        |
+| `CLOUDFLARED_PROTOCOL`                  | `http2`                  | Transport pentru tuneluri rapide gestionate (`http2`, `quic` sau `auto`)                                                                                                         |
+| `OMNIROUTE_MEMORY_MB`                   | `512`                    | limita heap Node.js în MB                                                                                                                                                        |
+| `PROMPT_CACHE_MAX_SIZE`                 | `50`                     | Numărul maxim de intrări în cache prompte                                                                                                                                        |
+| `SEMANTIC_CACHE_MAX_SIZE`               | `100`                    | Numărul maxim de intrări semantice în cache                                                                                                                                      |
 
 Pentru referința completă a variabilei de mediu, consultați [README](../README.md).
 
@@ -771,13 +779,13 @@ OMNIROUTE_PEER_URLS=http://gateway-a:20128/v1
 OMNIROUTE_PEER_MAX_HOPS=4
 ```
 
-Doar cererile trimise către un peer URL listat în mod explicit primesc antetul `X-OmniRoute-Peer-Trace`. Un gateway respinge o instanță repetată ID sau un buget hop epuizat cu HTTP `508 Loop Detected`; furnizorii obișnuiți din amonte nu primesc metadate peer.
+Doar cererile trimise către un peer URL listat în mod explicit primesc antetul `X-OmniRoute-Peer-Trace`. Un gateway respinge o instanță repetată ID sau un buget hop epuizat cu HTTP `508 Loop Detected`; furnizorii obișnuiți din amonte nu primesc metadate de la egal la egal.
 
 Înlănțuirea peer nu este o replicare a bazei de date sau un failover al gazdei. Fiecare gateway păstrează starea SQLite, cache-urile, contoarele de rate și sesiunile independente. Utilizați un proxy invers verificat de starea de sănătate sau un failover al clientului pentru disponibilitatea active/passive sau active/active și nu montați niciodată o bază de date SQLite în mai multe instanțe OmniRoute care rulează.
 
 ### Rute de furnizori dedicate
 
-Dirijați cererile direct către un anumit furnizor cu validarea modelului:
+Direcționați cererile direct către un anumit furnizor cu validarea modelului:
 
 ```bash
 POST http://localhost:20128/v1/providers/openai/chat/completions
@@ -883,8 +891,8 @@ Configurați prin** Tabloul de bord → Setări → Rutare** . Tabloul de bord e
 - `least-used` și `cost-optimized`
 - `auto` — bazat pe scoruri pentru toți candidații
 - `lkgp` (Ultimul furnizor bun cunoscut) — fixează ultimul furnizor de succes, apoi revine la reguli
-- `context-optimized` — alege modelul cu cea mai mare fereastră de context liberă
-- `context-relay` — înlănțuiește modele cu context lung pentru virajele ulterioare
+- `context-optimized` — încearcă mai întâi modelul cu cea mai mare fereastră de context cunoscută
+- `context-relay` — ordine de prioritate plus un rezumat de transfer atunci când conversația se mută într-un alt cont
 
 #### Antet de sesiune lipicios extern
 
@@ -1064,11 +1072,11 @@ Pagina de setări este organizată în** 7 file** pentru navigare usoara:
 | **Aspect**     | Comenzi ale temei (light/dark/system), vizibilitate din bara laterală, comutări de panou pentru cardurile de tunel Cloudflare/Tailscale/ngrok                                  |
 | **AI**         | Bugetul de gândire (passthrough / auto-strip / personalizat / adaptiv — vezi [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), prompt de sistem global, prompt statistici cache    |
 | **Securitate** | setări Login/Password, control acces IP, autentificare API pentru `/models`, blocare furnizor, protecție pentru injecție promptă                                               |
-| **Dirijare**   | Strategie de rutare globală (Fill First / Round Robin / P2C / Random / Least Used / Cost Optimized), aliasuri de model cu wildcard, lanțuri de rezervă, valori implicite combo |
+| **Dirijare**   | Strategie de rutare globală (Fill First / Round Robin / P2C / Random / Least Used / Cost Optimized), aliasuri de model cu wildcard, lanțuri de rezervă, setări implicite combo |
 | **Reziliență** | Coada de solicitări, răcirea conexiunii, configurarea întrerupătorului furnizorului și comportamentul de așteptare pentru răcire                                               |
 | **Avansat**    | Configurație globală de proxy (HTTP/SOCKS5), înlocuiri de proxy pentru fiecare furnizor                                                                                        |
 
-General nu mai dublează înregistrările numai pentru citire și notele din cache. Setările de reținere și optimizare a bazei de date sunt menținute prin `/api/settings/database`; ștergerea manuală a memoriei cache folosește `DELETE /api/cache`. Limitele rândurilor de jurnal de solicitare și proxy sunt controlate de `CALL_LOGS_TABLE_MAX_ROWS` și `PROXY_LOGS_TABLE_MAX_ROWS`.
+General nu mai dublează înregistrările doar pentru citire și notele din cache. Setările de reținere și optimizare a bazei de date sunt menținute prin `/api/settings/database`; ștergerea manuală a memoriei cache folosește `DELETE /api/cache`. Limitele rândurilor de jurnal de solicitare și proxy sunt controlate de `CALL_LOGS_TABLE_MAX_ROWS` și `PROXY_LOGS_TABLE_MAX_ROWS`.
 
 ---
 
@@ -1151,7 +1159,7 @@ Configurați echilibrarea per-combo în** Tabloul de bord → Combo → Create/E
 | Strategie                    | Descriere                                                                             |
 | ---------------------------- | ------------------------------------------------------------------------------------- |
 | **Round-Robin**              | Se rotește succesiv prin modele                                                       |
-| **Prioritate**               | Încearcă întotdeauna primul model; cade înapoi doar din greșeală                      |
+| **Prioritate**               | Încearcă întotdeauna primul model; cade înapoi numai din greșeală                     |
 | **Aleatoriu**                | Alege un model aleatoriu din combo pentru fiecare cerere                              |
 | **ponderat**                 | Rute proporționale pe baza greutăților atribuite per model                            |
 | **Cel mai puțin folosit**    | Rute către modelul cu cele mai puține solicitări recente (folosește valori combinate) |
@@ -1333,32 +1341,34 @@ Consultați [API_REFERENCE.md](../reference/API_REFERENCE.md) pentru catalogul c
 
 ## 💻 CLI intern
 
-OmniRoute include un CLI intern (`omniroute …`) pentru configurare, diagnosticare și control în timpul rulării. Acesta este **separat de pagina „Instrumente CLI” din panoul de control**, care configurează CLI-uri terțe (Claude Code, Cursor, Codex, Cline, …), astfel încât acestea să poată comunica cu OmniRoute.
+OmniRoute furnizează un CLI intern (`omniroute …`) pentru configurare, diagnosticare și controlul timpului de execuție. Aceasta este** separat de pagina „CLI Tools” din tabloul de bord** , care configurează CLIs terță parte (Claude Code, Cursor, Codex, Cline, …) astfel încât aceștia să poată vorbi cu OmniRoute.
 
 ```bash
-omniroute setup                    # Expert interactiv (parolă, furnizori, combinații)
-omniroute setup --non-interactive  # Adecvat pentru CI
-omniroute doctor                   # Diagnosticarea stării (director de date, BD, furnizori, porturi)
-omniroute providers available      # Listează furnizorii acceptați
-omniroute providers list           # Listează conexiunile configurate
-omniroute providers test <id>      # Testează în timp real conexiunea unui furnizor
-omniroute combos list              # Listează combinațiile
-omniroute combos switch <name>     # Setează combinația implicită
-omniroute models                   # Listează modelele disponibile (--json, --search)
-omniroute keys add | list | remove # Gestionează cheile API din terminal
-omniroute backup                   # Creează un instantaneu al configurației + BD
-omniroute restore [<timestamp>]    # Restaurează dintr-un instantaneu
-omniroute health                   # Stare detaliată (întrerupătoare, cache, memorie)
-omniroute quota                    # Utilizarea cotei furnizorului
-omniroute mcp status               # Starea serverului MCP
-omniroute a2a status               # Starea serverului A2A
-omniroute tunnel list|create|stop  # Tuneluri Cloudflare/Tailscale/ngrok
-omniroute reset-password           # Resetează parola de administrator
-omniroute --mcp                    # Pornește serverul MCP prin stdio
-omniroute --port 3000              # Pornește serverul pe un port personalizat
+omniroute setup                    # Interactive wizard (password, providers, combos)
+omniroute setup --non-interactive  # CI-friendly
+omniroute doctor                   # Local diagnostics (config, DB, ports, Node runtime, native deps)
+omniroute chat "<prompt>"          # One-shot chat prompt (also --file / --stdin)
+omniroute repl                     # Interactive terminal chat (/model, /combo, /skill, /memory)
+omniroute providers available      # List supported providers
+omniroute providers list           # List configured connections
+omniroute providers test <id>      # Live test a provider connection
+omniroute combos list              # List combos
+omniroute combos switch <name>     # Set default combo
+omniroute models                   # List available models (--json, --search)
+omniroute keys add | list | remove # Manage API keys from the terminal
+omniroute backup                   # Snapshot config + DB
+omniroute restore [<timestamp>]    # Restore from a snapshot
+omniroute health                   # Detailed health (breakers, cache, memory)
+omniroute quota                    # Provider quota usage
+omniroute mcp status               # MCP server status
+omniroute a2a status               # A2A server status
+omniroute tunnel list|create|stop  # Cloudflare/Tailscale/ngrok tunnels
+omniroute reset-password           # Reset the admin password
+omniroute --mcp                    # Start MCP server over stdio
+omniroute --port 3000              # Start the server on a custom port
 ```
 
-Sfat: utilizați `omniroute doctor --json` împreună cu instrumentul dumneavoastră de monitorizare pentru a primi alerte privind conexiunile nesănătoase ale furnizorilor.
+Sfat: asociați `omniroute doctor --json` cu instrumentul dvs. de monitorizare pentru a vă alerta cu privire la o instalare locală întreruptă. `doctor` nu testează conexiunile furnizorilor; utilizați `omniroute providers test <id>` pentru asta.
 
 ---
 

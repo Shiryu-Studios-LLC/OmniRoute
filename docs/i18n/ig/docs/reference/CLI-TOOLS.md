@@ -4,15 +4,13 @@
 
 ---
 
-Emelitere ikpeazụ: 2026-08-23
+OmniRoute jikọtara ya na ụdị atọ nke ngwa CLI gbasaara n'ofe ibe dashboard atọ raara onwe ya nye:
 
-OmniRoute jikọtara ya na ụdị atọ nke ngwa CLI gbasapụrụ na ibe dashboard atọ raara onwe ya nye:
-
-| Ibe            | Ụzọ                     | Echiche                                                                                       | Gụọ      |
-| -------------- | ----------------------- | --------------------------------------------------------------------------------------------- | -------- |
-| **CLI koodu**  | `/dashboard/cli-code`   | Ngwa ntinye akwụkwọ ị na-atụ aka na OmniRoute (Onye ahịa → CLI → OmniRoute → Onye na-enye ya) | 26       |
-| **CLI Agents** | `/dashboard/cli-agents` | Ndị ọrụ kwụụrụ onwe ị na-atụ aka na OmniRoute (otu mgbaba, oke sara mbara)                    | 11       |
-| **ACP Agents** | `/dashboard/acp-agents` | CLIs nke OmniRoute na-amịpụta dị ka azụ azụ site na stdio/ACP (mgbanwe ntụgharị)              | hụ ndekọ |
+| Ibe            | Ụzọ                     | Echiche                                                                                  | Gụọ      |
+| -------------- | ----------------------- | ---------------------------------------------------------------------------------------- | -------- |
+| **CLI koodu**  | `/dashboard/cli-code`   | Ngwa ntinye koodu nke ị na-atụ aka na OmniRoute (Onye ahịa → CLI → OmniRoute → Provider) | 26       |
+| **CLI Agents** | `/dashboard/cli-agents` | Ndị ọrụ kwụụrụ onwe ị na-atụ aka na OmniRoute (otu mgbaba, oke sara mbara)               | 11       |
+| **ACP Agents** | `/dashboard/acp-agents` | CLIs nke OmniRoute na-etolite dị ka azụ azụ site na stdio/ACP (mgbanwe ntụgharị)         | hụ ndekọ |
 
 Ụzọ e ketara eketa redirect site na 308: `/dashboard/cli-tools` → `/dashboard/cli-code`, `/dashboard/agents` → `/dashboard/acp-agents`.
 

@@ -246,33 +246,41 @@ Provider Limits ಕಾರ್ಡ್ ಪ್ರಸ್ತುತ ಬಿಲ್ಲಿ�
 
 ---
 
-## 🎨 ಕಾಂಬೊಗಳು
+## 🎨 ಕಾಂಬೊಸ್
 
-ಪ್ರತಿಯೊಂದು ಕಾರ್ಡ್ನ ಹ್ಯಾಂಡಲ್ ಅನ್ನು ಎಳೆಯುವ ಮೂಲಕ ನೀವು **ಡ್ಯಾಶ್ಬೋರ್ಡ್ → ಕಾಂಬೊಗಳು** ನಲ್ಲಿ ನೇರವಾಗಿ ಕಾಂಬೊ ಕಾರ್ಡ್ಗಳನ್ನು ಮರುಕ್ರಮಗೊಳಿಸಬಹುದು. ಕ್ರಮವನ್ನು SQLite ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಮರುಲೋಡ್ ಮಾಡಿದಾಗ ಪುನಃಸ್ಥಾಪಿಸಲಾಗುತ್ತದೆ.
+ನೀವು ನೇರವಾಗಿ ಕಾಂಬೊ ಕಾರ್ಡ್ಗಳನ್ನು ಮರುಕ್ರಮಗೊಳಿಸಬಹುದು** ಡ್ಯಾಶ್ಬೋರ್ಡ್ → ಕಾಂಬೊಸ್** ಪ್ರತಿ ಕಾರ್ಡ್ನಲ್ಲಿ ಹ್ಯಾಂಡಲ್ ಅನ್ನು ಎಳೆಯುವ ಮೂಲಕ. ಆದೇಶವನ್ನು SQLite ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಮರುಲೋಡ್ನಲ್ಲಿ ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತದೆ.
 
-### ಉದಾಹರಣೆ 1: ಚಂದಾದಾರಿಕೆಯ ಗರಿಷ್ಠ ಬಳಕೆ → ಅಗ್ಗದ ಬ್ಯಾಕಪ್
+### ಒದಗಿಸುವವರು, ಮಾದರಿ ಅಥವಾ ಖಾತೆಯನ್ನು ಹುಡುಕಿ
 
-```
-ಡ್ಯಾಶ್ಬೋರ್ಡ್ → ಕಾಂಬೊಗಳು → ಹೊಸದನ್ನು ರಚಿಸಿ
+ಕಾಂಬೊ ರಚಿಸಿ ಅಥವಾ ಎಡಿಟ್ ಮಾಡಿ, ಹಂತ-ಹಂತದ ಪೂರೈಕೆದಾರರು, ಮಾದರಿ, ಖಾತೆ ಮತ್ತು ಕಾಂಬೊ-ಉಲ್ಲೇಖ ಪಿಕ್ಕರ್ಗಳು ಸ್ಥಳೀಯ ಹುಡುಕಾಟ ಕ್ಷೇತ್ರವನ್ನು ಒಳಗೊಂಡಿರುತ್ತವೆ. ಪ್ರದರ್ಶಿತ ಹೆಸರು, ಗುರುತಿಸುವಿಕೆ, ಪೂರೈಕೆದಾರರ ಅಲಿಯಾಸ್ ಅಥವಾ ಮಾದರಿ ಮೂಲದ ಮೂಲಕ ಹುಡುಕಿ, ನಂತರ ಫಲಿತಾಂಶವನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ ಅಥವಾ ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ ಮತ್ತು ನಮೂದಿಸಿ. ಬಹು ಹುಡುಕಾಟ ಪದಗಳು ಎಲ್ಲಾ ಹೊಂದಾಣಿಕೆಯಾಗಬೇಕು. ಹುಡುಕಾಟವನ್ನು ತೆರವುಗೊಳಿಸುವುದು ಅಥವಾ ಎಸ್ಕೇಪ್ ಅನ್ನು ಒತ್ತುವುದರಿಂದ ಆಯ್ಕೆಮಾಡಿದ ಮೌಲ್ಯವು ಬದಲಾಗದೆ ಉಳಿಯುತ್ತದೆ.
 
-ಹೆಸರು: premium-coding
-ಮಾದರಿಗಳು:
-  1. cc/claude-opus-4-7 (ಪ್ರಾಥಮಿಕ ಚಂದಾದಾರಿಕೆ)
-  2. glm/glm-4.7 (ಅಗ್ಗದ ಬ್ಯಾಕಪ್, $0.6/1M)
-  3. minimax/MiniMax-M2.7 (ಅತ್ಯಂತ ಅಗ್ಗದ ಪರ್ಯಾಯ, $0.3/1M)
+ಹುಡುಕುತ್ತಿರುವಾಗ ಸ್ವಯಂಚಾಲಿತ ಖಾತೆಯ ಆಯ್ಕೆಯು ಗೋಚರಿಸುತ್ತದೆ. ಇದರ ಐಚ್ಛಿಕ ಖಾತೆ ನಿರ್ಬಂಧ ಪಟ್ಟಿಯು ಪ್ರತ್ಯೇಕ ಫಿಲ್ಟರ್ ಅನ್ನು ಹೊಂದಿದೆ: ಗೋಚರಿಸುವ ಫಲಿತಾಂಶಗಳ ಹೊರಗಿರುವ ಆಯ್ಕೆಮಾಡಿದ ಖಾತೆಗಳು ಆಯ್ಕೆಯಾಗಿ ಉಳಿಯುತ್ತವೆ ಮತ್ತು ಎಣಿಕೆಯು ಅವುಗಳನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ. ಇಮೇಲ್ ಗೌಪ್ಯತೆ ಆನ್ ಆಗಿರುವಾಗ ಮರೆಮಾಡಿದ ಇಮೇಲ್ ತುಣುಕುಗಳನ್ನು ಹುಡುಕಲಾಗುವುದಿಲ್ಲ. ಹಂತವನ್ನು ಸೇರಿಸಿ ಮತ್ತು ಎಂದಿನಂತೆ ಕಾಂಬೊವನ್ನು ಉಳಿಸಿ; ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡುವುದರಿಂದ ಏನನ್ನೂ ಉಳಿಸುವುದಿಲ್ಲ ಅಥವಾ ಪರೀಕ್ಷಿಸುವುದಿಲ್ಲ.
 
-CLI ನಲ್ಲಿ ಬಳಸಿ: premium-coding
-```
+ಅದೇ ಸ್ಥಳೀಯ ಹುಡುಕಾಟವು ಸಂಪರ್ಕ-ಪರೀಕ್ಷಾ ಮಾದರಿಗಳು, ಕಸ್ಟಮ್ CLI ಡೀಫಾಲ್ಟ್ ಮತ್ತು ಅಲಿಯಾಸ್ ಮಾದರಿಗಳು ಮತ್ತು ಉಳಿಸಿದ-ಪ್ರಾಕ್ಸಿ ಆಯ್ಕೆಗಳಿಗೆ ಲಭ್ಯವಿದೆ. ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಉಳಿಸಿ, ಅನ್ವಯಿಸಿ ಮತ್ತು ಪರೀಕ್ಷಾ ಕ್ರಮಗಳು ಪ್ರತ್ಯೇಕವಾಗಿ ಉಳಿಯುತ್ತವೆ.
 
-### ಉದಾಹರಣೆ 2: ಉಚಿತ ಮಾತ್ರ (ಶೂನ್ಯ ವೆಚ್ಚ)
+### ಉದಾಹರಣೆ 1: ಚಂದಾದಾರಿಕೆಯನ್ನು ಗರಿಷ್ಠಗೊಳಿಸಿ → ಅಗ್ಗದ ಬ್ಯಾಕಪ್
 
 ```
-ಹೆಸರು: free-combo
-ಮಾದರಿಗಳು:
-  1. if/kimi-k2.7-code (ಉಚಿತ ಪ್ರವೇಶವೆಂದು ಪಟ್ಟಿಮಾಡಲಾಗಿದೆ; ಪೂರೈಕೆದಾರರ ಮಿತಿಗಳು ಅನ್ವಯಿಸಬಹುದು)
-  2. kr/qwen3-coder-next (Kiro ಉಚಿತ ಪರ್ಯಾಯ)
+Dashboard → Combos → Create New
 
-ವೆಚ್ಚ: ಪ್ರಸ್ತುತ $0 ಎಂದು ಪಟ್ಟಿಮಾಡಲಾಗಿದೆ; ನಿಯಮಗಳು ಮತ್ತು ಲಭ್ಯತೆ ಬದಲಾಗಬಹುದು
+Name: premium-coding
+Models:
+  1. cc/claude-opus-4-7 (Subscription primary)
+  2. glm/glm-4.7 (Cheap backup, $0.6/1M)
+  3. minimax/MiniMax-M2.7 (Cheapest fallback, $0.3/1M)
+
+Use in CLI: premium-coding
+```
+
+### ಉದಾಹರಣೆ 2: ಉಚಿತ-ಮಾತ್ರ (ಶೂನ್ಯ ವೆಚ್ಚ)
+
+```
+Name: free-combo
+Models:
+  1. if/kimi-k2.7-code (listed free access; provider limits may apply)
+  2. kr/qwen3-coder-next (Kiro free fallback)
+
+Cost: currently listed as $0; terms and availability may change
 ```
 
 ---
@@ -373,7 +381,7 @@ omniroute
 omniroute --port 3000
 ```
 
-CLI ಸ್ವಯಂಚಾಲಿತವಾಗಿ `.env` `~/.omniroute/.env` ಅಥವಾ `./.env` ನಿಂದ ಲೋಡ್ ಮಾಡುತ್ತದೆ. ವರ್ಕಿಂಗ್ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿನ `./.env` ಕೀಲಿಗಳ ಕಿರು ಅನುಮತಿ ಪಟ್ಟಿಯನ್ನು ಮಾತ್ರ ಹೊಂದಿಸಬಹುದು (`REQUIRE_API_KEY`, ಲೊಕೇಲ್, ಸಮಯ ವಲಯ ಮತ್ತು ಬಣ್ಣ ಸೆಟ್ಟಿಂಗ್ಗಳು, ಪೋರ್ಟ್ಗಳಲ್ಲ); ಎಲ್ಲವನ್ನೂ `~/.omniroute/.env` ನಲ್ಲಿ ಇರಿಸಿ. [CLI ಉಡಾವಣಾ ಒಪ್ಪಂದಗಳನ್ನು](CLI-LAUNCH-CONTRACTS.md#working-directory-env) ನೋಡಿ.
+CLI ಸ್ವಯಂಚಾಲಿತವಾಗಿ `.env` `~/.omniroute/.env` ಅಥವಾ `./.env` ನಿಂದ ಲೋಡ್ ಮಾಡುತ್ತದೆ. ವರ್ಕಿಂಗ್ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿನ `./.env` ಕೀಗಳ ಕಿರು ಅನುಮತಿ ಪಟ್ಟಿಯನ್ನು ಮಾತ್ರ ಹೊಂದಿಸಬಹುದು (`REQUIRE_API_KEY`, ಲೊಕೇಲ್, ಸಮಯ ವಲಯ ಮತ್ತು ಬಣ್ಣ ಸೆಟ್ಟಿಂಗ್ಗಳು, ಪೋರ್ಟ್ಗಳಲ್ಲ); ಎಲ್ಲವನ್ನೂ `~/.omniroute/.env` ನಲ್ಲಿ ಇರಿಸಿ. [CLI ಉಡಾವಣಾ ಒಪ್ಪಂದಗಳನ್ನು](CLI-LAUNCH-CONTRACTS.md#working-directory-env) ನೋಡಿ.
 
 ### ಟ್ರೇ ಮೋಡ್
 
@@ -432,7 +440,7 @@ omniroute autostart disable
 ### VPS ನಿಯೋಜನೆ
 
 ```bash
-git clone https://github.com/diegosouzapw/OmniRoute.git
+git clone https://github.com/cheaper-inference/OmniRoute.git
 cd OmniRoute && npm install && npm run build
 
 export JWT_SECRET="your-secure-secret-change-this"
@@ -514,8 +522,8 @@ depends="openssl"
 short_desc="Universal AI gateway with smart routing for multiple LLM providers"
 maintainer="zenobit <zenobit@disroot.org>"
 license="MIT"
-homepage="https://github.com/diegosouzapw/OmniRoute"
-distfiles="https://github.com/diegosouzapw/OmniRoute/archive/refs/tags/v${version}.tar.gz"
+homepage="https://github.com/cheaper-inference/OmniRoute"
+distfiles="https://github.com/cheaper-inference/OmniRoute/archive/refs/tags/v${version}.tar.gz"
 checksum=009400afee90a9f32599d8fe734145cfd84098140b7287990183dde45ae2245b
 system_accounts="_omniroute"
 omniroute_homedir="/var/lib/omniroute"
@@ -611,7 +619,7 @@ post_install() {
 | `NEXT_PUBLIC_CLOUD_URL`                 | `https://omniroute.dev`  | ಕ್ಲೌಡ್ ಸಿಂಕ್ ಎಂಡ್ಪಾಯಿಂಟ್ ಬೇಸ್ URL (ಲೆಗಸಿ `CLOUD_URL` ಅನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ)                                                                        |
 | `API_KEY_SECRET`                        | _(ಸ್ವಯಂ-ರಚಿತ)_           | ರಚಿಸಿದ API ಕೀಗಳಿಗೆHMAC ರಹಸ್ಯ — ಮೊದಲ ರನ್ನಲ್ಲಿ ಸ್ವಯಂ-ರಚಿಸಲಾಗಿದೆ ಮತ್ತು `server.env` ಗೆ ಮುಂದುವರಿಯುತ್ತದೆ                                              |
 | `REQUIRE_API_KEY`                       | `false`                  | `/v1/*` ನಲ್ಲಿ ಬೇರರ್ API ಕೀಯನ್ನು ಜಾರಿಗೊಳಿಸಿ                                                                                                       |
-| `ALLOW_API_KEY_REVEAL`                  | `false`                  | ದೃಢೀಕೃತ ಡ್ಯಾಶ್ಬೋರ್ಡ್ ಬಳಕೆದಾರರಿಗೆ ಬೇಡಿಕೆಯ ಮೇರೆಗೆ ಪೂರ್ಣ ಸಂಗ್ರಹವಾಗಿರುವ API ಕೀ ಮೌಲ್ಯಗಳನ್ನು ಬಹಿರಂಗಪಡಿಸಲು ಅನುಮತಿಸಿ                                     |
+| `ALLOW_API_KEY_REVEAL`                  | `false`                  | ದೃಢೀಕೃತ ಡ್ಯಾಶ್ಬೋರ್ಡ್ ಬಳಕೆದಾರರಿಗೆ ಬೇಡಿಕೆಯ ಮೇರೆಗೆ ಪೂರ್ಣ ಸಂಗ್ರಹವಾಗಿರುವ API ಪ್ರಮುಖ ಮೌಲ್ಯಗಳನ್ನು ಬಹಿರಂಗಪಡಿಸಲು ಅನುಮತಿಸಿ                                 |
 | `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES` | `70`                     | ಸಂಗ್ರಹಿತ ಪೂರೈಕೆದಾರರ ಮಿತಿಗಳ ಡೇಟಾಕ್ಕಾಗಿ ಸರ್ವರ್-ಸೈಡ್ ರಿಫ್ರೆಶ್ ಕ್ಯಾಡೆನ್ಸ್; UI ರಿಫ್ರೆಶ್ ಬಟನ್ಗಳು ಇನ್ನೂ ಹಸ್ತಚಾಲಿತ ಸಿಂಕ್ ಅನ್ನು ಪ್ರಚೋದಿಸುತ್ತವೆ            |
 | `DISABLE_SQLITE_AUTO_BACKUP`            | `false`                  | writes/import/restore ಮೊದಲು ಸ್ವಯಂಚಾಲಿತ SQLite ಸ್ನ್ಯಾಪ್ಶಾಟ್ಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ; ಹಸ್ತಚಾಲಿತ ಬ್ಯಾಕಪ್ಗಳು ಇನ್ನೂ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆ                 |
 | `APP_LOG_TO_FILE`                       | `true`                   | ಡಿಸ್ಕ್ಗೆ ಅಪ್ಲಿಕೇಶನ್ ಮತ್ತು ಆಡಿಟ್ ಲಾಗ್ ಔಟ್ಪುಟ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ                                                                             |
@@ -622,7 +630,7 @@ post_install() {
 | `PROMPT_CACHE_MAX_SIZE`                 | `50`                     | ಗರಿಷ್ಠ ಪ್ರಾಂಪ್ಟ್ ಕ್ಯಾಶ್ ನಮೂದುಗಳು                                                                                                                 |
 | `SEMANTIC_CACHE_MAX_SIZE`               | `100`                    | ಗರಿಷ್ಠ ಲಾಕ್ಷಣಿಕ ಸಂಗ್ರಹ ನಮೂದುಗಳು                                                                                                                  |
 
-ಸಂಪೂರ್ಣ ಪರಿಸರ ವೇರಿಯಬಲ್ ಉಲ್ಲೇಖಕ್ಕಾಗಿ, [README](../README.md) ನೋಡಿ.
+ಸಂಪೂರ್ಣ ಪರಿಸರ ವೇರಿಯಬಲ್ ಉಲ್ಲೇಖಕ್ಕಾಗಿ, [README](../README.md) ಅನ್ನು ನೋಡಿ.
 
 ---
 
@@ -883,8 +891,8 @@ curl http://localhost:20128/api/models/catalog
 - `least-used` ಮತ್ತು `cost-optimized`
 - ಎಲ್ಲಾ ಅಭ್ಯರ್ಥಿಗಳಾದ್ಯಂತ `auto` — ಸ್ಕೋರ್-ಚಾಲಿತವಾಗಿದೆ
 - `lkgp` (ಕೊನೆಯದಾಗಿ ತಿಳಿದಿರುವ ಉತ್ತಮ ಪೂರೈಕೆದಾರ) — ಕೊನೆಯ ಯಶಸ್ವಿ ಪೂರೈಕೆದಾರರಿಗೆ ಪಿನ್ಗಳು, ನಂತರ ನಿಯಮಗಳಿಗೆ ಹಿಂತಿರುಗುತ್ತದೆ
-- `context-optimized` — ದೊಡ್ಡ ಉಚಿತ ಸಂದರ್ಭ ವಿಂಡೋದೊಂದಿಗೆ ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡುತ್ತದೆ
-- `context-relay` — ಸರಪಳಿಗಳು ಫಾಲೋ-ಅಪ್ ತಿರುವುಗಳಿಗಾಗಿ ದೀರ್ಘ-ಸಂದರ್ಭದ ಮಾದರಿಗಳು
+- `context-optimized` — ಮೊದಲು ತಿಳಿದಿರುವ ದೊಡ್ಡ ಸನ್ನಿವೇಶ ವಿಂಡೋದೊಂದಿಗೆ ಮಾದರಿಯನ್ನು ಪ್ರಯತ್ನಿಸುತ್ತದೆ
+- `context-relay` — ಆದ್ಯತೆಯ ಆದೇಶ ಮತ್ತು ಸಂಭಾಷಣೆಯು ಮತ್ತೊಂದು ಖಾತೆಗೆ ಚಲಿಸಿದಾಗ ಹ್ಯಾಂಡ್ಆಫ್ ಸಾರಾಂಶ
 
 #### ಬಾಹ್ಯ ಸ್ಟಿಕಿ ಸೆಷನ್ ಹೆಡರ್
 
@@ -958,7 +966,7 @@ curl -X POST http://localhost:20128/api/combos \
 
 #### 2. ಫ್ರೀ-ಟೈರ್ ಆಟೋ ಫೇಲ್ಓವರ್ ಕಾಂಬೊ
 
-API ವೆಚ್ಚಗಳಿಲ್ಲದೆ ಸಮಯವನ್ನು ಗರಿಷ್ಠಗೊಳಿಸಲು ಬಹು ಮುಕ್ತ-ಶ್ರೇಣಿಯ ಮತ್ತು ಕೀಲಿ ರಹಿತ ಪೂರೈಕೆದಾರರ ಸರಪಳಿಗಳು.
+API ವೆಚ್ಚಗಳಿಲ್ಲದೆ ಸಮಯವನ್ನು ಗರಿಷ್ಠಗೊಳಿಸಲು ಅನೇಕ ಉಚಿತ-ಶ್ರೇಣಿಯ ಮತ್ತು ಕೀಲಿ ರಹಿತ ಪೂರೈಕೆದಾರರ ಸರಪಳಿಗಳು.
 
 - **ತಂತ್ರ** : `Least Used` ಅಥವಾ `Round Robin` (ಕೋಟಾಗಳಾದ್ಯಂತ ಲೋಡ್ ಅನ್ನು ವಿತರಿಸುತ್ತದೆ)
 - **ಮಾದರಿಗಳು** :
@@ -977,7 +985,7 @@ omniroute combo create free-stack \
 
 ಇಮೇಜ್ ತಿಳುವಳಿಕೆ ಮತ್ತು ಕೋಡ್ ಉತ್ಪಾದನೆಯನ್ನು ಒಳಗೊಂಡ ಕೆಲಸದ ಹರಿವುಗಳಿಗಾಗಿ ಹೆಚ್ಚಿನ ವೇಗದ ಪಠ್ಯ ಉತ್ಪಾದನೆಯೊಂದಿಗೆ ವಿಶೇಷ ದೃಷ್ಟಿ ಮಾದರಿಗಳನ್ನು ಜೋಡಿಸುವುದು.
 
-- **ಮಾದರಿ** : `Priority` ಕಾಂಬೊ ಮೊದಲು ದೃಷ್ಟಿ-ಸಾಮರ್ಥ್ಯದ ಮಾದರಿಗಳನ್ನು ಮತ್ತು ಹೆಚ್ಚಿನ-ಥ್ರೂಪುಟ್ text/code ಮಾದರಿಯನ್ನು ಕೊನೆಯದಾಗಿ ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ.
+- **ಪ್ಯಾಟರ್ನ್** : `Priority` ಕಾಂಬೊ ಮೊದಲು ದೃಷ್ಟಿ-ಸಾಮರ್ಥ್ಯದ ಮಾದರಿಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ ಮತ್ತು ಹೆಚ್ಚಿನ ಥ್ರೋಪುಟ್ text/code ಮಾದರಿಯನ್ನು ಕೊನೆಯದಾಗಿ ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ.
 - **ಮಾದರಿಗಳು** :
   1. `gemini/gemini-2.5-pro` (ಬಲವಾದ image/multimodal ಗ್ರಹಿಕೆ)
   2. `openai/gpt-4o` (ಸಮತೋಲಿತ ದೃಷ್ಟಿ ಮತ್ತು ಉಪಕರಣದ ಬಳಕೆ)
@@ -1157,7 +1165,7 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 | **ಕಡಿಮೆ-ಬಳಸಲಾಗಿದೆ**           | ಇತ್ತೀಚಿನ ಕಡಿಮೆ ವಿನಂತಿಗಳೊಂದಿಗೆ ಮಾದರಿಗೆ ಮಾರ್ಗಗಳು (ಕಾಂಬೊ ಮೆಟ್ರಿಕ್ಗಳನ್ನು ಬಳಸುತ್ತದೆ) |
 | **ವೆಚ್ಚ-ಆಪ್ಟಿಮೈಸ್ ಮಾಡಲಾಗಿದೆ** | ಲಭ್ಯವಿರುವ ಅಗ್ಗದ ಮಾದರಿಗೆ ಮಾರ್ಗಗಳು (ಬೆಲೆ ಪಟ್ಟಿಯನ್ನು ಬಳಸುತ್ತದೆ)                    |
 
-ಗ್ಲೋಬಲ್ ಕಾಂಬೊ ಡಿಫಾಲ್ಟ್ಗಳನ್ನು ಹೊಂದಿಸಬಹುದು** ಡ್ಯಾಶ್ಬೋರ್ಡ್ → ಸೆಟ್ಟಿಂಗ್ಗಳು → ರೂಟಿಂಗ್ → ಕಾಂಬೊ ಡಿಫಾಲ್ಟ್ಗಳು** . ಕಾಂಬೊ ಟಾರ್ಗೆಟ್ ಟೈಮ್ಔಟ್ಗಳು ಡೀಫಾಲ್ಟ್ ಆಗಿ ಪ್ರಸ್ತುತ ವಿನಂತಿಯ ಅವಧಿ ಮೀರುವಿಕೆಯನ್ನು ಪಡೆದುಕೊಳ್ಳುತ್ತವೆ. ಬಳಸಿ** ಟಾರ್ಗೆಟ್ ಟೈಮ್ಔಟ್ (ಸೆಕೆಂಡ್ಗಳು)** ಕಾಂಬೊ ಡೀಫಾಲ್ಟ್ಗಳಲ್ಲಿ ಅಥವಾ ವೈಯಕ್ತಿಕ ಕಾಂಬೊದಲ್ಲಿ ಕಡಿಮೆ ಪ್ರತಿ-ಟಾರ್ಗೆಟ್ ಮಿತಿಯು ವೇಗವಾಗಿ ಫಾಲ್ಬ್ಯಾಕ್ ಅನ್ನು ಪ್ರಚೋದಿಸುತ್ತದೆ.
+ಗ್ಲೋಬಲ್ ಕಾಂಬೊ ಡಿಫಾಲ್ಟ್ಗಳನ್ನು ಹೊಂದಿಸಬಹುದು** ಡ್ಯಾಶ್ಬೋರ್ಡ್ → ಸೆಟ್ಟಿಂಗ್ಗಳು → ರೂಟಿಂಗ್ → ಕಾಂಬೊ ಡಿಫಾಲ್ಟ್ಗಳು** . ಕಾಂಬೊ ಟಾರ್ಗೆಟ್ ಟೈಮ್ಔಟ್ಗಳು ಡೀಫಾಲ್ಟ್ ಆಗಿ ಪ್ರಸ್ತುತ ವಿನಂತಿಯ ಸಮಯ ಮೀರುವಿಕೆಯನ್ನು ಪಡೆದುಕೊಳ್ಳುತ್ತವೆ. ಬಳಸಿ** ಟಾರ್ಗೆಟ್ ಟೈಮ್ಔಟ್ (ಸೆಕೆಂಡ್ಗಳು)** ಕಾಂಬೊ ಡೀಫಾಲ್ಟ್ಗಳಲ್ಲಿ ಅಥವಾ ವೈಯಕ್ತಿಕ ಕಾಂಬೊದಲ್ಲಿ ಕಡಿಮೆ ಪ್ರತಿ-ಟಾರ್ಗೆಟ್ ಮಿತಿಯು ವೇಗವಾಗಿ ಫಾಲ್ಬ್ಯಾಕ್ ಅನ್ನು ಪ್ರಚೋದಿಸುತ್ತದೆ.
 
 ಶೂನ್ಯ-ಲೇಟೆನ್ಸಿ ಕಾಂಬೊ ಆಪ್ಟಿಮೈಸೇಶನ್ಗಳು ಆಯ್ಕೆಯಾಗಿವೆ. ಬಿಡು** ಶೂನ್ಯ-ಸುಪ್ತತೆ ಆಪ್ಟಿಮೈಸೇಶನ್ಗಳು** ರೇಸಿಂಗ್ ಫಾಲ್ಬ್ಯಾಕ್ ಟಾರ್ಗೆಟ್ಗಳು, TTFT ಇತಿಹಾಸದ ಆಧಾರದ ಮೇಲೆ ಗುರಿಗಳನ್ನು ಬಿಟ್ಟುಬಿಡುವುದು ಅಥವಾ ಫಾಲ್ಬ್ಯಾಕ್ ವಿನಂತಿಗಳನ್ನು ಸಂಕುಚಿತಗೊಳಿಸುವುದರಿಂದ ಈ ಲೇಟೆನ್ಸಿ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ತಡೆಯಲು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ; ಇದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುವುದರಿಂದ ಕಡಿಮೆ ಟೈಲ್ ಲೇಟೆನ್ಸಿಗಾಗಿ routing/request ನಿಷ್ಠೆಯನ್ನು ವ್ಯಾಪಾರ ಮಾಡಲು ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ಹೆಡ್ಜಿಂಗ್, ಪ್ರಿಡಿಕ್ಟಿವ್ TTFT ಸ್ಕಿಪ್ಗಳು ಮತ್ತು ಪೂರ್ವಭಾವಿ ಫಾಲ್ಬ್ಯಾಕ್ ಕಂಪ್ರೆಷನ್ ಅನ್ನು ಅನುಮತಿಸುತ್ತದೆ.
 
@@ -1333,32 +1341,34 @@ curl -X POST http://localhost:20128/api/keys -H "Authorization: Bearer $OMNIROUT
 
 ## 💻 ಆಂತರಿಕ CLI
 
-ಸೆಟಪ್, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ಮತ್ತು ರನ್ಟೈಮ್ ನಿಯಂತ್ರಣಕ್ಕಾಗಿ OmniRoute ಆಂತರಿಕ CLI (`omniroute …`) ಅನ್ನು ಒದಗಿಸುತ್ತದೆ. ಇದು ಡ್ಯಾಶ್ಬೋರ್ಡ್ನಲ್ಲಿರುವ **"CLI ಪರಿಕರಗಳು" ಪುಟದಿಂದ ಪ್ರತ್ಯೇಕವಾಗಿದೆ**; ಆ ಪುಟವು ತೃತೀಯ-ಪಕ್ಷದ CLI ಗಳನ್ನು (Claude Code, Cursor, Codex, Cline, …) OmniRoute ಜೊತೆಗೆ ಸಂವಹನ ನಡೆಸುವಂತೆ ಕಾನ್ಫಿಗರ್ ಮಾಡುತ್ತದೆ.
+ಸೆಟಪ್, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ಮತ್ತು ರನ್ಟೈಮ್ ನಿಯಂತ್ರಣಕ್ಕಾಗಿOmniRoute ಆಂತರಿಕ CLI (`omniroute …`) ಅನ್ನು ರವಾನಿಸುತ್ತದೆ. ಇದು** ಡ್ಯಾಶ್ಬೋರ್ಡ್ನಲ್ಲಿರುವ "CLI ಪರಿಕರಗಳು" ಪುಟದಿಂದ ಪ್ರತ್ಯೇಕಿಸಿ** , ಇದು ಮೂರನೇ ವ್ಯಕ್ತಿಯ CLIs ಕಾನ್ಫಿಗರ್ ಮಾಡುತ್ತದೆ (Claude ಕೋಡ್, Cursor, Codex, Cline, …) ಆದ್ದರಿಂದ ಅವರು OmniRoute ಗೆ ಮಾತನಾಡಬಹುದು.
 
 ```bash
-omniroute setup                    # ಸಂವಾದಾತ್ಮಕ ವಿಝಾರ್ಡ್ (ಪಾಸ್ವರ್ಡ್, ಪೂರೈಕೆದಾರರು, ಕಾಂಬೊಗಳು)
-omniroute setup --non-interactive  # CIಗೆ ಸೂಕ್ತವಾಗಿದೆ
-omniroute doctor                   # ಸ್ಥಿತಿಗತಿ ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ (ಡೇಟಾ ಡೈರೆಕ್ಟರಿ, DB, ಪೂರೈಕೆದಾರರು, ಪೋರ್ಟ್ಗಳು)
-omniroute providers available      # ಬೆಂಬಲಿತ ಪೂರೈಕೆದಾರರನ್ನು ಪಟ್ಟಿ ಮಾಡಿ
-omniroute providers list           # ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ಸಂಪರ್ಕಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ
-omniroute providers test <id>      # ಪೂರೈಕೆದಾರರ ಸಂಪರ್ಕವನ್ನು ಲೈವ್ ಆಗಿ ಪರೀಕ್ಷಿಸಿ
-omniroute combos list              # ಕಾಂಬೊಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ
-omniroute combos switch <name>     # ಡೀಫಾಲ್ಟ್ ಕಾಂಬೊವನ್ನು ಹೊಂದಿಸಿ
-omniroute models                   # ಲಭ್ಯವಿರುವ ಮಾಡೆಲ್ಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿ (--json, --search)
-omniroute keys add | list | remove # ಟರ್ಮಿನಲ್ನಿಂದ API ಕೀಗಳನ್ನು ನಿರ್ವಹಿಸಿ
-omniroute backup                   # ಕಾನ್ಫಿಗ್ + DB ಸ್ನ್ಯಾಪ್ಶಾಟ್ ತೆಗೆದುಕೊಳ್ಳಿ
-omniroute restore [<timestamp>]    # ಸ್ನ್ಯಾಪ್ಶಾಟ್ನಿಂದ ಮರುಸ್ಥಾಪಿಸಿ
-omniroute health                   # ವಿವರವಾದ ಸ್ಥಿತಿಗತಿ (ಬ್ರೇಕರ್ಗಳು, ಕ್ಯಾಶ್, ಮೆಮೊರಿ)
-omniroute quota                    # ಪೂರೈಕೆದಾರರ ಕೋಟಾ ಬಳಕೆ
-omniroute mcp status               # MCP ಸರ್ವರ್ ಸ್ಥಿತಿ
-omniroute a2a status               # A2A ಸರ್ವರ್ ಸ್ಥಿತಿ
-omniroute tunnel list|create|stop  # Cloudflare/Tailscale/ngrok ಟನಲ್ಗಳು
-omniroute reset-password           # ನಿರ್ವಾಹಕರ ಪಾಸ್ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ
-omniroute --mcp                    # stdio ಮೂಲಕ MCP ಸರ್ವರ್ ಪ್ರಾರಂಭಿಸಿ
-omniroute --port 3000              # ಕಸ್ಟಮ್ ಪೋರ್ಟ್ನಲ್ಲಿ ಸರ್ವರ್ ಪ್ರಾರಂಭಿಸಿ
+omniroute setup                    # Interactive wizard (password, providers, combos)
+omniroute setup --non-interactive  # CI-friendly
+omniroute doctor                   # Local diagnostics (config, DB, ports, Node runtime, native deps)
+omniroute chat "<prompt>"          # One-shot chat prompt (also --file / --stdin)
+omniroute repl                     # Interactive terminal chat (/model, /combo, /skill, /memory)
+omniroute providers available      # List supported providers
+omniroute providers list           # List configured connections
+omniroute providers test <id>      # Live test a provider connection
+omniroute combos list              # List combos
+omniroute combos switch <name>     # Set default combo
+omniroute models                   # List available models (--json, --search)
+omniroute keys add | list | remove # Manage API keys from the terminal
+omniroute backup                   # Snapshot config + DB
+omniroute restore [<timestamp>]    # Restore from a snapshot
+omniroute health                   # Detailed health (breakers, cache, memory)
+omniroute quota                    # Provider quota usage
+omniroute mcp status               # MCP server status
+omniroute a2a status               # A2A server status
+omniroute tunnel list|create|stop  # Cloudflare/Tailscale/ngrok tunnels
+omniroute reset-password           # Reset the admin password
+omniroute --mcp                    # Start MCP server over stdio
+omniroute --port 3000              # Start the server on a custom port
 ```
 
-ಸಲಹೆ: ಅನಾರೋಗ್ಯಕರ ಪೂರೈಕೆದಾರರ ಸಂಪರ್ಕಗಳ ಕುರಿತು ಎಚ್ಚರಿಕೆ ಪಡೆಯಲು `omniroute doctor --json` ಅನ್ನು ನಿಮ್ಮ ಮೇಲ್ವಿಚಾರಣಾ ಪರಿಕರದೊಂದಿಗೆ ಜೋಡಿಸಿ.
+ಸಲಹೆ: ಮುರಿದ ಸ್ಥಳೀಯ ಇನ್ಸ್ಟಾಲ್ನಲ್ಲಿ ಎಚ್ಚರಿಕೆ ನೀಡಲು ನಿಮ್ಮ ಮಾನಿಟರಿಂಗ್ ಟೂಲ್ನೊಂದಿಗೆ `omniroute doctor --json` ಜೋಡಿಸಿ. `doctor` ಒದಗಿಸುವವರ ಸಂಪರ್ಕಗಳನ್ನು ಪರೀಕ್ಷಿಸುವುದಿಲ್ಲ; ಅದಕ್ಕಾಗಿ `omniroute providers test <id>` ಬಳಸಿ.
 
 ---
 
