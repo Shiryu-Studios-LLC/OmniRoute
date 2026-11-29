@@ -1,1 +1,1 @@
-- **docs(readme):** refresh the distribution and video reach figures nightly from the collector snapshot.
+- **docs(readme):** update the distribution and video reach figures from the collector snapshot, and let the nightly refresh keep the README in step with that snapshot.
