@@ -601,7 +601,7 @@ test("nightly refresh: the refresh step gets a translation engine, so it never w
   );
 });
 
-test("nightly refresh: reads the reach export before refreshing derived numbers", () => {
+test("nightly refresh: reads public reach metrics before refreshing derived numbers", () => {
   const reachIndex = steps.findIndex((s) => s.name === "Read the reach metrics");
   const refreshIndex = steps.findIndex((s) => s.name === "Refresh derived numbers");
   assert.ok(reachIndex >= 0 && reachIndex < refreshIndex);
@@ -615,17 +615,9 @@ test("nightly refresh: reads the reach export before refreshing derived numbers"
   );
 });
 
-test("nightly refresh: scopes the reach export token and repository to the reader step", () => {
+test("nightly refresh: reads reach metrics without export settings in the workflow", () => {
   const reach = steps.find((s) => s.name === "Read the reach metrics");
-  assert.deepEqual(reach?.env, {
-    TRACKER_EXPORT_READ_TOKEN: "${{ secrets.TRACKER_EXPORT_READ_TOKEN }}",
-    TRACKER_EXPORT_REPOSITORY: "${{ vars.TRACKER_EXPORT_REPOSITORY }}",
-  });
-  for (const workflowJob of Object.values(nightly.jobs)) {
-    for (const step of workflowJob.steps) {
-      assert.doesNotMatch(step.run ?? "", /TRACKER_EXPORT_READ_TOKEN/);
-      if (step !== reach) assert.doesNotMatch(JSON.stringify(step), /TRACKER_EXPORT_READ_TOKEN/);
-    }
-  }
-  assert.equal(read(NIGHTLY).split("${{ secrets.TRACKER_EXPORT_READ_TOKEN }}").length - 1, 1);
+  assert.ok(reach);
+  assert.equal(Object.hasOwn(reach, "env"), false);
+  assert.doesNotMatch(read(NIGHTLY), /TRACKER_EXPORT/);
 });
